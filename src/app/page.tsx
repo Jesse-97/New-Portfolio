@@ -16,7 +16,7 @@ export default function Home() {
           <a className="py-3 transition-colors hover:text-ink" href="https://github.com/Jesse-97">
             GitHub
           </a>
-          <a className="py-3 transition-colors hover:text-ink" href="https://in.linkedin.com/in/brooke-greeman-059ba1333">
+          <a className="py-3 transition-colors hover:text-ink" href="https://www.linkedin.com/in/brooke-greeman/">
             LinkedIn
           </a>
         </div>

@@ -20,12 +20,17 @@ export default function Hero() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const split = SplitText.create(".hero-title", { type: "chars,words", mask: "chars" });
+        const first = SplitText.create(".name-first", { type: "chars" });
+        const last = SplitText.create(".name-last", { type: "chars", charsClass: "char" });
         const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.4 });
-        tl.from(split.chars, { yPercent: 110, duration: 1.1, stagger: 0.022 })
+        tl.from(first.chars, { yPercent: 40, autoAlpha: 0, duration: 1.2, stagger: 0.05 })
+          .from(last.chars, { yPercent: -40, autoAlpha: 0, duration: 1.2, stagger: 0.04 }, "<0.15")
           .from(".hero-fade", { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, "-=0.7")
           .from(".hud-corner", { autoAlpha: 0, scale: 0.6, duration: 0.8, stagger: 0.05 }, "<");
-        return () => split.revert();
+        return () => {
+          first.revert();
+          last.revert();
+        };
       });
     },
     { scope: root },
@@ -58,13 +63,16 @@ export default function Hero() {
         </div>
       </header>
 
-      <div className="flex flex-wrap items-end justify-between gap-8 pb-6">
-        <h1 className="hero-title max-w-4xl text-5xl font-light leading-[1.02] tracking-[-0.03em] md:text-7xl lg:text-[5.5rem]">
-          Brooke Greeman maps the <em className="font-serif font-normal text-conflict">chaos</em> inside real data.
+      <div className="flex flex-col gap-6 pb-4">
+        <h1 className="flex flex-col font-display uppercase leading-[0.82] tracking-[-0.01em]">
+          <span className="name-first text-[clamp(4rem,22vw,19rem)] text-ink">Brooke</span>
+          <span className="name-last name-outline self-end text-[clamp(4rem,22vw,19rem)]" aria-label="Greeman">
+            Greeman
+          </span>
         </h1>
-        <div className="hero-fade flex max-w-xs flex-col items-start gap-3 font-mono text-xs uppercase text-muted md:items-end md:text-right">
-          <span className="pointer-fine:inline hidden">Hover a star to read its merge.</span>
-          <span className="pointer-fine:hidden">Every dot is a real merge.</span>
+        <div className="hero-fade flex flex-wrap items-end justify-between gap-4 font-mono text-xs uppercase text-muted">
+          <span>Data · ML · the software around them</span>
+          <span className="hidden pointer-fine:inline">Hover a star to read its merge.</span>
           <span>Scroll to descend ↓</span>
         </div>
       </div>
