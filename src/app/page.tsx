@@ -13,6 +13,9 @@ export default function Home() {
           <a className="py-3 transition-colors hover:text-ink" href="mailto:bgreeman97@gmail.com">
             Email
           </a>
+          <a className="py-3 transition-colors hover:text-ink" href="/cv.pdf" download="BrookeGreeman_CV.pdf">
+            CV
+          </a>
           <a className="py-3 transition-colors hover:text-ink" href="https://github.com/Jesse-97">
             GitHub
           </a>

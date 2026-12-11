@@ -10,6 +10,7 @@ gsap.registerPlugin(SplitText, useGSAP);
 const NAV = [
   { href: "#work", label: "Work" },
   { href: "https://github.com/Jesse-97/GitRisk", label: "GitRisk" },
+  { href: "/cv.pdf", label: "CV" },
   { href: "#contact", label: "Get in touch" },
 ];
 
