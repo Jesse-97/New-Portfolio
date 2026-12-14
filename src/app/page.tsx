@@ -1,9 +1,11 @@
 import Hero from "@/components/Hero";
+import DiveChapter from "@/components/DiveChapter";
 
 export default function Home() {
   return (
     <main>
       <Hero />
+      <DiveChapter />
       <footer
         id="contact"
         className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline px-6 py-8 font-mono text-xs uppercase text-muted md:px-8"

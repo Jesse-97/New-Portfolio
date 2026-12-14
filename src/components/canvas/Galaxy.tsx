@@ -6,17 +6,36 @@ import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { useSite, type Merges } from "@/lib/store";
+import BranchTubes from "./BranchTubes";
 
 const CONFLICT = new THREE.Color("#ff4646");
 const CLEAN = new THREE.Color("#c9ccff");
 const CLEAN_DIM = new THREE.Color("#7c83ff");
 const ARMS = 3;
 const LOW_TIER_POINTS = 1000;
+const HOME = new THREE.Vector3(0, 1.6, 10.5);
+const ORIGIN = new THREE.Vector3(0, 0, 0);
+const UP = new THREE.Vector3(0, 1, 0);
 
 /** Deterministic 0..1 noise from an integer, so the galaxy looks the same on every visit. */
 function hash(i: number, salt: number) {
   const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
   return x - Math.floor(x);
+}
+
+/** Where merge number `src` (0 = oldest of `n`) sits in the galaxy, in the galaxy group's local space. */
+export function pointPosition(src: number, n: number, out = new THREE.Vector3()) {
+  const t = src / Math.max(1, n - 1);
+  const arm = src % ARMS;
+  const radius = 0.35 + Math.pow(t, 0.8) * 6.2;
+  const spread = 0.18 + t * 0.55;
+  const angle = radius * 0.85 + (arm / ARMS) * Math.PI * 2 + (hash(src, 1) - 0.5) * spread;
+  const jitterR = (hash(src, 2) - 0.5) * spread * 1.4;
+  return out.set(
+    Math.cos(angle) * (radius + jitterR),
+    (hash(src, 3) - 0.5) * (0.5 - t * 0.3),
+    Math.sin(angle) * (radius + jitterR),
+  );
 }
 
 /**
@@ -32,16 +51,9 @@ function buildGeometry(m: Merges, keep: number[]) {
   const seed = new Float32Array(n);
   const index = new Float32Array(n);
 
+  const p = new THREE.Vector3();
   keep.forEach((src, i) => {
-    const t = src / Math.max(1, m.n - 1);
-    const arm = src % ARMS;
-    const radius = 0.35 + Math.pow(t, 0.8) * 6.2;
-    const spread = 0.18 + t * 0.55;
-    const angle = radius * 0.85 + (arm / ARMS) * Math.PI * 2 + (hash(src, 1) - 0.5) * spread;
-    const jitterR = (hash(src, 2) - 0.5) * spread * 1.4;
-    position[i * 3] = Math.cos(angle) * (radius + jitterR);
-    position[i * 3 + 1] = (hash(src, 3) - 0.5) * (0.5 - t * 0.3);
-    position[i * 3 + 2] = Math.sin(angle) * (radius + jitterR);
+    pointPosition(src, m.n, p).toArray(position, i * 3);
 
     const theta = hash(src, 4) * Math.PI * 2;
     const phi = Math.acos(2 * hash(src, 5) - 1);
@@ -76,6 +88,8 @@ const vertexShader = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uHover;
   uniform float uTwinkle;
+  uniform float uFeatured;
+  uniform float uFocus;
   attribute vec3 aScatter;
   attribute vec3 aColor;
   attribute float aSize;
@@ -83,6 +97,7 @@ const vertexShader = /* glsl */ `
   attribute float aIndex;
   varying vec3 vColor;
   varying float vHover;
+  varying float vDim;
 
   void main() {
     float delay = fract(aSeed) * 0.35;
@@ -96,6 +111,10 @@ const vertexShader = /* glsl */ `
     float twinkle = 1.0 + uTwinkle * 0.25 * sin(uTime * 1.7 + aSeed);
     float s = aSize * twinkle * (1.0 + vHover * 2.5);
     gl_PointSize = s * uPixelRatio * (9.0 / -mv.z);
+    float me = step(abs(aIndex - uFeatured), 0.5);
+    // While diving, every other star fades back and shrinks so the featured merge carries the frame.
+    vDim = mix(1.0, mix(0.18, 1.0, me), uFocus);
+    gl_PointSize *= mix(1.0, mix(0.55, 1.6, me), uFocus);
     vColor = mix(aColor, vec3(1.0), vHover * 0.6);
   }
 `;
@@ -103,6 +122,7 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   varying vec3 vColor;
   varying float vHover;
+  varying float vDim;
 
   void main() {
     float d = length(gl_PointCoord - 0.5);
@@ -110,7 +130,7 @@ const fragmentShader = /* glsl */ `
     float core = smoothstep(0.18, 0.0, d);
     float glow = smoothstep(0.5, 0.0, d) * 0.55;
     float alpha = core + glow;
-    gl_FragColor = vec4(vColor * (0.8 + core), alpha);
+    gl_FragColor = vec4(vColor * (0.8 + core) * vDim, alpha * vDim);
   }
 `;
 
@@ -152,6 +172,8 @@ export default function Galaxy() {
           uPixelRatio: { value: 1 },
           uHover: { value: -1 },
           uTwinkle: { value: 1 },
+          uFeatured: { value: -1 },
+          uFocus: { value: 0 },
         },
       }),
     [],
@@ -164,9 +186,23 @@ export default function Galaxy() {
     material.uniforms.uTwinkle.value = reducedMotion ? 0 : 1;
   }, [material, reducedMotion]);
 
-  // Fly the points in from scattered space once the data has loaded.
+  const ready = useSite((s) => s.ready);
+  const featured = useSite((s) => s.featured);
+  const setSceneReady = useSite((s) => s.setSceneReady);
+  const featLocal = useMemo(
+    () => (merges && featured ? pointPosition(featured.index, merges.n) : null),
+    [merges, featured],
+  );
   useEffect(() => {
-    if (!geometry) return;
+    material.uniforms.uFeatured.value = featured?.index ?? -1;
+  }, [material, featured]);
+  useEffect(() => {
+    if (geometry) setSceneReady();
+  }, [geometry, setSceneReady]);
+
+  // Fly the points in from scattered space once the preloader lifts.
+  useEffect(() => {
+    if (!geometry || !ready) return;
     const u = material.uniforms.uReveal;
     if (reducedMotion) {
       u.value = 1;
@@ -177,7 +213,7 @@ export default function Galaxy() {
     return () => {
       tween.kill();
     };
-  }, [geometry, material, reducedMotion]);
+  }, [geometry, material, reducedMotion, ready]);
 
   // Keep the hover highlight in sync with the store without re-rendering React.
   useEffect(
@@ -188,16 +224,59 @@ export default function Galaxy() {
     [material],
   );
 
+  // Scratch vectors for the camera rig, reused every frame.
+  const rig = useMemo(
+    () => ({
+      target: new THREE.Vector3(),
+      end: new THREE.Vector3(),
+      look: new THREE.Vector3(),
+      lookEnd: new THREE.Vector3(),
+      right: new THREE.Vector3(),
+      fly: 0,
+    }),
+    [],
+  );
+
   useFrame((state, delta) => {
     material.uniforms.uTime.value = state.clock.elapsedTime;
     material.uniforms.uPixelRatio.value = gl.getPixelRatio();
     const g = group.current;
     if (!g) return;
-    if (!reducedMotion) g.rotation.y += delta * 0.035;
-    const { x, y } = useSite.getState().pointer;
+    const { pointer, dive } = useSite.getState();
+    // Scroll drives the flight; the camera follows the finger, so no easing beyond a light smoothing.
+    const raw = reducedMotion || !featLocal ? 0 : Math.min(1, dive / 0.45);
+    const goal = raw * raw * (3 - 2 * raw);
+    rig.fly += (goal - rig.fly) * (1 - Math.exp(-delta * 8));
+    const fly = rig.fly;
+    material.uniforms.uFocus.value = fly;
+
+    if (!reducedMotion) g.rotation.y += delta * 0.035 * (1 - fly);
     const ease = 1 - Math.exp(-delta * 2.5);
-    g.rotation.x += (0.32 + y * 0.12 - g.rotation.x) * ease;
-    g.rotation.z += (x * -0.08 - g.rotation.z) * ease;
+    const lean = 1 - fly;
+    g.rotation.x += (0.32 + pointer.y * 0.12 * lean - g.rotation.x) * ease;
+    g.rotation.z += (pointer.x * -0.08 * lean - g.rotation.z) * ease;
+
+    const cam = state.camera;
+    if (featLocal && fly > 0.0001) {
+      g.updateMatrixWorld();
+      rig.target.copy(featLocal).applyMatrix4(g.matrixWorld);
+      // End close to the merge, on the line back toward the home view. Portrait screens back off
+      // until the 1-unit-wide branch loop fits across, and frame it in the upper half above the panel.
+      const aspect = state.size.width / state.size.height;
+      const portrait = aspect < 1;
+      const dist = portrait ? Math.max(2.4, 0.7 / (Math.tan(THREE.MathUtils.degToRad(25)) * aspect)) : 2.4;
+      rig.end.copy(HOME).sub(rig.target).normalize().multiplyScalar(dist).add(rig.target);
+      // Landscape: aim left of the star so it sits right of centre, clear of the panel on the left.
+      rig.right.copy(rig.target).sub(rig.end).normalize().cross(UP).normalize();
+      rig.lookEnd.copy(rig.target).addScaledVector(rig.right, portrait ? -0.5 : -0.82);
+      if (portrait) rig.lookEnd.y -= dist * 0.22;
+      cam.position.lerpVectors(HOME, rig.end, fly);
+      rig.look.lerpVectors(ORIGIN, rig.lookEnd, fly);
+    } else {
+      cam.position.copy(HOME);
+      rig.look.copy(ORIGIN);
+    }
+    cam.lookAt(rig.look);
   });
 
   if (!geometry) return null;
@@ -218,6 +297,7 @@ export default function Galaxy() {
         onPointerMove={pick}
         onPointerOut={() => setHovered(null)}
       />
+      {featLocal && !reducedMotion && <BranchTubes at={featLocal} />}
     </group>
   );
 }

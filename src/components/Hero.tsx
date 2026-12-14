@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { useSite } from "@/lib/store";
+import Magnetic from "./Magnetic";
 
 gsap.registerPlugin(SplitText, useGSAP);
 
@@ -16,14 +18,16 @@ const NAV = [
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const ready = useSite((s) => s.ready);
 
   useGSAP(
     () => {
+      if (!ready) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const first = SplitText.create(".name-first", { type: "chars" });
         const last = SplitText.create(".name-last", { type: "chars", charsClass: "char" });
-        const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.4 });
+        const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.25 });
         tl.from(first.chars, { yPercent: 40, autoAlpha: 0, duration: 1.2, stagger: 0.05 })
           .from(last.chars, { yPercent: -40, autoAlpha: 0, duration: 1.2, stagger: 0.04 }, "<0.15")
           .from(".hero-fade", { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, "-=0.7")
@@ -34,7 +38,7 @@ export default function Hero() {
         };
       });
     },
-    { scope: root },
+    { scope: root, dependencies: [ready] },
   );
 
   return (
@@ -51,9 +55,11 @@ export default function Hero() {
         </div>
         <nav aria-label="Main" className="flex gap-1">
           {NAV.map((n) => (
-            <a key={n.label} href={n.href} className="px-3 py-3 transition-colors duration-300 hover:text-ink">
-              [ {n.label} ]
-            </a>
+            <Magnetic key={n.label}>
+              <a href={n.href} className="block px-3 py-3 transition-colors duration-300 hover:text-ink">
+                [ {n.label} ]
+              </a>
+            </Magnetic>
           ))}
         </nav>
         <div className="hidden flex-col gap-1 text-right md:flex">

@@ -37,6 +37,7 @@ def main() -> None:
     ap.add_argument("--gitrisk", type=Path, required=True, help="path to a GitRisk checkout")
     ap.add_argument("--features", type=Path, help="defaults to <gitrisk>/data/features.parquet")
     ap.add_argument("--model", type=Path, help="defaults to <gitrisk>/gitrisk/models/lgbm_full.joblib")
+    ap.add_argument("--featured", default="3636c3a", help="sha prefix of the merge the dive flies into")
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "public/data/points.json")
     args = ap.parse_args()
 
@@ -64,6 +65,23 @@ def main() -> None:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, separators=(",", ":")))
+
+    # The one merge the "dive" chapter flies into, with every model input shown on the page.
+    hit = df[df["merge_sha"].str.startswith(args.featured)]
+    if len(hit) != 1:
+        sys.exit(f"--featured {args.featured!r} matched {len(hit)} merges")
+    row = hit.iloc[0]
+    featured = {
+        "index": int(hit.index[0]),
+        "sha": row["merge_sha"][:7],
+        "date": dates[hit.index[0]].strftime("%Y-%m-%d"),
+        "subject": row["subject"],
+        "conflicted": bool(row["conflicted"]),
+        "conflictedFiles": [str(f) for f in row["conflicted_files"]],
+        "risk": round(float(row["risk"]), 4),
+        "features": {c: (round(float(row[c]), 3) if pd.notna(row[c]) else None) for c in cols},
+    }
+    (args.out.parent / "featured.json").write_text(json.dumps(featured, indent=1))
     print(f"wrote {out['n']} merges ({sum(out['conflicted'])} conflicted) to {args.out}")
 
 

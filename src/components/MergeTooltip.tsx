@@ -17,10 +17,6 @@ export default function MergeTooltip() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  useEffect(() => {
-    document.body.style.cursor = hovered === null ? "" : "crosshair";
-  }, [hovered]);
-
   const show = hovered !== null && merges !== null;
   const hot = show && merges.conflicted[hovered] === 1;
 

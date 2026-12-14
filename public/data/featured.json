@@ -1,0 +1,31 @@
+{
+ "index": 1592,
+ "sha": "3636c3a",
+ "date": "2025-08-21",
+ "subject": "Merge branch 'dl/push-missing-object-error'",
+ "conflicted": true,
+ "conflictedFiles": [
+  "remote.c"
+ ],
+ "risk": 0.9999,
+ "features": {
+  "days_since_divergence": 66.687,
+  "files_changed_1": 643.0,
+  "files_changed_2": 2.0,
+  "lines_added_1": 27607.0,
+  "lines_added_2": 19.0,
+  "lines_deleted_1": 28379.0,
+  "lines_deleted_2": 59.0,
+  "commits_1": 803.0,
+  "commits_2": 3.0,
+  "authors_1": 77.0,
+  "authors_2": 1.0,
+  "n_overlap_files": 2.0,
+  "n_overlap_dirs": 2.0,
+  "min_hunk_distance": 0.0,
+  "n_overlapping_hunks": 1.0,
+  "hist_max_past_conflicts": 1.0,
+  "hist_sum_past_conflicts": 1.0,
+  "hist_max_conflict_rate": 0.04
+ }
+}

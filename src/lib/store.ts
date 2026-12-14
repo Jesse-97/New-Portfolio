@@ -10,13 +10,35 @@ export type Merges = {
   risk: Float32Array;
 };
 
+export type Featured = {
+  index: number;
+  sha: string;
+  date: string;
+  subject: string;
+  conflicted: boolean;
+  conflictedFiles: string[];
+  risk: number;
+  features: Record<string, number | null>;
+};
+
 type State = {
   merges: Merges | null;
+  featured: Featured | null;
+  /** The galaxy has drawn its first frame, or WebGL is unavailable and it never will. */
+  sceneReady: boolean;
+  /** The preloader has finished and the intro animations may run. */
+  ready: boolean;
+  /** 0..1 progress through the dive and one-merge chapters, written by ScrollTrigger. */
+  dive: number;
   hovered: number | null;
   tier: Tier;
   reducedMotion: boolean;
   pointer: { x: number; y: number };
   setMerges: (m: Merges) => void;
+  setFeatured: (f: Featured) => void;
+  setSceneReady: () => void;
+  setReady: () => void;
+  setDive: (d: number) => void;
   setHovered: (i: number | null) => void;
   setTier: (t: Tier) => void;
   setReducedMotion: (r: boolean) => void;
@@ -25,11 +47,19 @@ type State = {
 
 export const useSite = create<State>((set) => ({
   merges: null,
+  featured: null,
+  sceneReady: false,
+  ready: false,
+  dive: 0,
   hovered: null,
   tier: "high",
   reducedMotion: false,
   pointer: { x: 0, y: 0 },
   setMerges: (merges) => set({ merges }),
+  setFeatured: (featured) => set({ featured }),
+  setSceneReady: () => set({ sceneReady: true }),
+  setReady: () => set({ ready: true }),
+  setDive: (dive) => set({ dive }),
   setHovered: (hovered) => set({ hovered }),
   setTier: (tier) => set({ tier }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
@@ -55,4 +85,10 @@ export async function loadMerges(): Promise<Merges> {
     conflicted: Uint8Array.from(raw.conflicted),
     risk: Float32Array.from(raw.risk),
   };
+}
+
+export async function loadFeatured(): Promise<Featured> {
+  const res = await fetch("/data/featured.json");
+  if (!res.ok) throw new Error(`featured.json: HTTP ${res.status}`);
+  return (await res.json()) as Featured;
 }
