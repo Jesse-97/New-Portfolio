@@ -21,12 +21,24 @@ export default function Preloader() {
     let target = 8;
     let done = false;
     const steps = { fonts: false, merges: false, scene: false };
+    const bar = el.querySelector<HTMLElement>(".pl-bar");
     const render = () => {
       if (num.current) num.current.textContent = String(Math.round(shown.v)).padStart(3, "0");
+      if (bar) bar.style.transform = `scaleX(${shown.v / 100})`;
     };
+    // Long, soft chases so the number glides between loading steps instead of jumping.
     const chase = () => {
-      gsap.to(shown, { v: target, duration: 0.7, ease: "power2.out", overwrite: true, onUpdate: render, onComplete: maybeFinish });
+      gsap.to(shown, { v: target, duration: 1.3, ease: "power1.out", overwrite: true, onUpdate: render, onComplete: maybeFinish });
     };
+    // Between real steps, creep forward a little so the counter never sits frozen.
+    const creep = window.setInterval(() => {
+      if (done || target >= 100) return;
+      const cap = Math.min(96, target + 14);
+      if (shown.v < cap - 0.5) {
+        target = Math.min(cap, target + 1.5);
+        chase();
+      }
+    }, 260);
     const finish = () => {
       if (done) return;
       done = true;
@@ -35,10 +47,13 @@ export default function Preloader() {
         gsap.to(el, { autoAlpha: 0, duration: 0.4, onComplete: () => el.remove() });
         return;
       }
+      // Content lifts away, the bar flares, then the black dissolves into the galaxy behind it.
       gsap
         .timeline({ onComplete: () => el.remove() })
-        .to(".pl-line", { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0)
-        .to(el, { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, 0.25);
+        .to(".pl-glow", { opacity: 1, duration: 0.35, ease: "power2.out" }, 0)
+        .to(".pl-item", { yPercent: -40, autoAlpha: 0, duration: 0.8, ease: "power3.in", stagger: 0.05 }, 0.15)
+        .to(".pl-track", { autoAlpha: 0, duration: 0.6, ease: "power2.inOut" }, 0.55)
+        .to(el, { autoAlpha: 0, duration: 1.1, ease: "power2.inOut" }, 0.6);
     };
     // Hold the counter on screen for at least 1.4 s, so it reads as an intro rather than a flash.
     const born = performance.now();
@@ -72,6 +87,7 @@ export default function Preloader() {
     return () => {
       unsub();
       window.clearTimeout(bail);
+      window.clearInterval(creep);
       gsap.killTweensOf(shown);
     };
   }, [setReady]);
@@ -82,17 +98,21 @@ export default function Preloader() {
       className="fixed inset-0 z-50 flex flex-col justify-between bg-space px-6 py-6 font-mono text-xs uppercase text-muted md:px-8"
       aria-hidden="true"
     >
-      <div className="flex justify-between">
+      <div className="pl-item flex justify-between">
         <span className="text-ink">BG / Observatory</span>
         <span>Loading 3,000 merges</span>
       </div>
-      <div className="flex items-end justify-between">
+      <div className="pl-item flex items-end justify-between pb-6">
         <span ref={num} className="font-display text-[clamp(5rem,18vw,16rem)] leading-[0.8] text-ink">
           000
         </span>
         <span className="pb-3">git/git · 2024–2026</span>
       </div>
-      <span className="pl-line absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-conflict" />
+      <div className="pl-track absolute inset-x-6 bottom-6 h-[3px] overflow-visible rounded-full bg-hairline md:inset-x-8">
+        <div className="pl-bar relative h-full origin-left rounded-full bg-conflict shadow-[0_0_12px_rgba(255,70,70,0.7)]" style={{ transform: "scaleX(0)" }}>
+          <span className="pl-glow absolute -right-1 top-1/2 size-2 -translate-y-1/2 rounded-full bg-ink opacity-0 shadow-[0_0_18px_6px_rgba(255,70,70,0.9)]" />
+        </div>
+      </div>
     </div>
   );
 }

@@ -86,7 +86,7 @@ export default function Hero() {
           </span>
         </h1>
         <div className="hero-fade flex flex-wrap items-end justify-between gap-4 font-mono text-xs uppercase text-muted">
-          <span>Raised in Kollam · Building in Chennai</span>
+          <span>Connecting the dots, one star at a time ✦</span>
           <span className="hidden pointer-fine:inline">Hover a star to read its merge.</span>
           <span>Scroll to descend ↓</span>
         </div>

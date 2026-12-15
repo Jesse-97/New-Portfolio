@@ -10,12 +10,6 @@ import { useSite } from "@/lib/store";
 gsap.registerPlugin(ScrollTrigger);
 
 export type CardStyle = "hud" | "editorial" | "glass" | "poster";
-const STYLES: { id: CardStyle; label: string }[] = [
-  { id: "hud", label: "A · HUD" },
-  { id: "editorial", label: "B · Editorial" },
-  { id: "glass", label: "C · Glass" },
-  { id: "poster", label: "D · Poster" },
-];
 
 const N = PROJECTS.length;
 const STEP = 360 / N;
@@ -173,7 +167,7 @@ export default function Projects() {
   const stage = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const setProj = useSite((s) => s.setProj);
-  const [style, setStyle] = useState<CardStyle>("hud");
+  const style: CardStyle = "glass"; // Brooke picked C · Glass (2026-12-15)
   const [front, setFront] = useState(0);
   const api = useRef<{ goTo: (i: number) => void }>({ goTo: () => {} });
 
@@ -213,7 +207,7 @@ export default function Projects() {
 
     const layout = () => {
       const w = cards[0]?.offsetWidth ?? 360;
-      radius = (w / 2 / Math.tan(Math.PI / N)) * 1.18;
+      radius = (w / 2 / Math.tan(Math.PI / N)) * 1.75;
       cards.forEach((c, i) => {
         c.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)`;
       });
@@ -231,13 +225,13 @@ export default function Projects() {
         vel += (target - vel) * (1 - Math.exp(-dt * 2.2));
         rot += vel * dt;
       }
-      rg.style.transform = `translateZ(${-radius}px) rotateY(${-rot}deg)`;
+      rg.style.transform = `translateZ(${-radius}px) rotateX(-4deg) rotateY(${-rot}deg)`;
       let best = 0;
       let bestCos = -2;
       cards.forEach((c, i) => {
         const a = ((((i * STEP - rot) % 360) + 540) % 360) - 180;
         const cos = Math.cos((a * Math.PI) / 180);
-        c.style.opacity = String(0.12 + 0.88 * Math.pow(Math.max(0, cos), 2.2));
+        c.style.opacity = String(Math.pow(Math.max(0, cos), 3));
         c.style.pointerEvents = Math.abs(a) < STEP / 2 ? "auto" : "none";
         if (cos > bestCos) {
           bestCos = cos;
@@ -338,7 +332,7 @@ export default function Projects() {
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 md:px-8">
         <div>
           <p className="font-mono text-xs uppercase text-muted">01 · Work</p>
-          <h2 className="mt-2 font-display text-5xl uppercase leading-none md:text-7xl">Other things I built</h2>
+          <h2 className="mt-2 font-display text-5xl uppercase leading-none md:text-7xl">Things I built</h2>
         </div>
         <div className="flex items-center gap-1 font-mono text-xs uppercase text-muted">
           <button type="button" onClick={() => api.current.goTo((front - 1 + N) % N)} className="px-3 py-3 hover:text-ink" aria-label="Previous project">
@@ -360,7 +354,7 @@ export default function Projects() {
         role="region"
         aria-roledescription="carousel"
         aria-label="Projects. Drag, or use the arrow keys."
-        className="relative h-[min(640px,76svh)] cursor-grab touch-pan-y select-none outline-none [perspective:1700px] active:cursor-grabbing"
+        className="relative h-[min(640px,76svh)] cursor-grab touch-pan-y select-none outline-none [perspective:2200px] active:cursor-grabbing"
       >
         <div ref={ring} className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]">
           {PROJECTS.map((p, i) => (
@@ -376,20 +370,6 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-1 px-6 font-mono text-[11px] uppercase text-muted">
-        <span className="mr-2">Card style, pick one:</span>
-        {STYLES.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => setStyle(s.id)}
-            aria-pressed={style === s.id}
-            className={`border px-3 py-2 transition-colors ${style === s.id ? "border-conflict text-ink" : "border-hairline hover:text-ink"}`}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
     </section>
   );
 }
