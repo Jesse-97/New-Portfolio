@@ -352,7 +352,7 @@ export default function Projects() {
   };
 
   return (
-    <section ref={root} id="work" className="relative flex min-h-svh flex-col justify-center gap-4 overflow-hidden py-16">
+    <section ref={root} id="work" className="relative flex flex-col justify-center gap-4 overflow-hidden py-16 lg:py-24">
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 md:px-8">
         <div>
           <p className="font-mono text-xs uppercase text-muted">01 · Work</p>
@@ -378,7 +378,7 @@ export default function Projects() {
         role="region"
         aria-roledescription="carousel"
         aria-label="Projects. Drag, or use the arrow keys."
-        className="relative h-[min(640px,76svh)] cursor-grab touch-pan-y select-none outline-none [perspective:2200px] active:cursor-grabbing"
+        className="relative h-[min(40rem,76svh)] cursor-grab touch-pan-y select-none outline-none [perspective:2200px] active:cursor-grabbing"
       >
         <div ref={ring} className="absolute left-1/2 top-1/2 will-change-transform [transform-style:preserve-3d]">
           {PROJECTS.map((p, i) => (
@@ -386,7 +386,7 @@ export default function Projects() {
               key={p.slug}
               data-card={i}
               aria-hidden={i !== front}
-              className="absolute left-[calc(var(--w)/-2)] top-[calc(var(--h)/-2)] h-[var(--h)] w-[var(--w)] [--h:min(600px,72svh)] [--w:min(78vw,370px)] md:[--w:420px] [backface-visibility:hidden]"
+              className="absolute left-[calc(var(--w)/-2)] top-[calc(var(--h)/-2)] h-[var(--h)] w-[var(--w)] [--h:min(37.5rem,72svh)] [--w:min(78vw,370px)] md:[--w:26.25rem] [backface-visibility:hidden]"
             >
               <Card p={p} i={i} style={style} />
             </div>

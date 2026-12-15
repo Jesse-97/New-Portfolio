@@ -44,7 +44,7 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={root} id="about" className="relative grid overflow-x-clip min-h-svh items-center gap-16 bg-space px-6 py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
+    <section ref={root} id="about" className="relative grid overflow-x-clip items-center gap-16 bg-space px-6 py-24 lg:py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
       <div>
         <p className="font-mono text-xs uppercase text-muted">03 · About</p>
         <h2 id="about-title" className="mt-4 flex flex-col gap-3 font-display text-6xl uppercase leading-none md:gap-4 md:text-8xl" aria-label="Hey, I'm Brooke">
@@ -75,7 +75,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="skill-map relative mx-auto aspect-square w-[92%] max-w-[480px] lg:w-[85%]" aria-label="Skills">
+      <div className="skill-map relative mx-auto aspect-square w-[92%] max-w-[30rem] lg:w-[85%]" aria-label="Skills">
         <svg viewBox="-55 -55 110 110" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
           <circle r={10} fill="none" stroke="#A0A0A0" strokeOpacity={0.5} strokeWidth={0.3} strokeDasharray="0.6 1.6" />
           {ORBITS.map((o) => (

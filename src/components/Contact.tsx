@@ -76,7 +76,7 @@ export default function Contact() {
     <section
       ref={root}
       id="contact"
-      className="relative flex min-h-svh flex-col items-center justify-center gap-12 overflow-hidden bg-space px-6 py-32 text-center md:px-8"
+      className="relative flex flex-col items-center justify-center gap-12 overflow-hidden bg-space px-6 py-24 text-center md:px-8 lg:py-32"
       aria-labelledby="contact-title"
     >
       <div

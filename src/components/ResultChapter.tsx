@@ -70,7 +70,7 @@ export default function ResultChapter() {
   return (
     <div ref={root} className="relative bg-gradient-to-b from-space/30 via-space/55 to-space">
 
-      <section className="flex min-h-svh flex-col justify-center gap-8 px-6 py-32 md:px-8" aria-labelledby="radar-title">
+      <section className="flex flex-col justify-center gap-8 px-6 py-24 md:px-8 lg:py-32" aria-labelledby="radar-title">
         <p className="font-mono text-xs uppercase text-muted">GitRisk · In use</p>
         <h3 id="radar-title" className="max-w-3xl font-display text-5xl uppercase leading-none md:text-7xl">
           One command, <span className="name-outline">every branch</span>

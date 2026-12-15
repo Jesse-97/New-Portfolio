@@ -25,6 +25,15 @@ html {
   color-scheme: dark;
 }
 
+/* The layout is sized in rem. Past 1280px the root size grows with the
+   viewport, so a full-screen window keeps the proportions of a laptop one
+   instead of leaving the same small content in a wider, emptier page. */
+@media (min-width: 1280px) {
+  html {
+    font-size: min(1.25vw, 22px);
+  }
+}
+
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
