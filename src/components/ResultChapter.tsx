@@ -68,7 +68,7 @@ export default function ResultChapter() {
   }, []);
 
   return (
-    <div ref={root} className="relative bg-gradient-to-b from-transparent from-70% to-space">
+    <div ref={root} className="relative bg-gradient-to-b from-space/30 via-space/55 to-space">
 
       <section className="flex min-h-svh flex-col justify-center gap-8 px-6 py-32 md:px-8" aria-labelledby="radar-title">
         <p className="font-mono text-xs uppercase text-muted">GitRisk · In use</p>
@@ -80,7 +80,7 @@ export default function ResultChapter() {
           ranks every open branch by how likely it is to break the next merge.
         </p>
 
-        <div className="terminal w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-lg">
+        <div className="terminal w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-space/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-lg">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
             <span className="size-2.5 rounded-full bg-conflict/80" />
             <span className="size-2.5 rounded-full bg-white/20" />
