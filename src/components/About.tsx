@@ -7,7 +7,7 @@ const ORBITS = [
 
 export default function About() {
   return (
-    <section id="about" className="relative grid min-h-svh items-center gap-16 bg-space px-6 py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
+    <section id="about" className="relative grid overflow-x-clip min-h-svh items-center gap-16 bg-space px-6 py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
       <div>
         <p className="font-mono text-xs uppercase text-muted">03 · About</p>
         <h2 id="about-title" className="mt-4 flex flex-col gap-3 font-display text-6xl uppercase leading-none md:gap-4 md:text-8xl" aria-label="Hey, I'm Brooke">
@@ -32,7 +32,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="relative mx-auto aspect-square w-full max-w-[560px]" aria-label="Skills">
+      <div className="relative mx-auto aspect-square w-[78%] max-w-[480px] lg:w-[85%]" aria-label="Skills">
         <div className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-conflict shadow-[0_0_24px_6px_rgba(255,70,70,0.6)]" />
         {ORBITS.map((o) => (
           <div

@@ -20,7 +20,8 @@ const BASE_RATE = 0.11;
 const R = 190; // radius of a perfect 1.0 score, in SVG units
 
 /** A real run of `gitrisk radar` on pallets/flask, recorded 2026-12-15. Width trimmed, nothing else changed. */
-const RUN: { t: string; tone?: "dim" | "red" | "amber" | "ink" | "head" }[] = [
+// `m` is the same row laid out for narrow screens, where the wide table would wrap or scroll sideways.
+const RUN: { t: string; m?: string; tone?: "dim" | "red" | "amber" | "ink" | "head" }[] = [
   { t: "$ pipx install git+https://github.com/Jesse-97/GitRisk", tone: "dim" },
   { t: "$ cd flask && gitrisk radar", tone: "ink" },
   { t: "gitrisk 0.2.0  flask", tone: "head" },
@@ -28,9 +29,9 @@ const RUN: { t: string; tone?: "dim" | "red" | "amber" | "ink" | "head" }[] = [
   { t: "Base       main" },
   { t: "Branch radar", tone: "head" },
   { t: "1 conflict now · 1 at risk · 0 OK · 1 nothing to merge" },
-  { t: " Branch                     Status         Risk   Ahead   Behind   Conflicting files", tone: "dim" },
-  { t: " origin/workflow            Conflict now   0.87       1      175   .github/workflows/tests.yaml", tone: "red" },
-  { t: " origin/automatic-options   At risk        0.55       1       12   -", tone: "amber" },
+  { t: " Branch                     Status         Risk   Ahead   Behind   Conflicting files", m: "", tone: "dim" },
+  { t: " origin/workflow            Conflict now   0.87       1      175   .github/workflows/tests.yaml", m: "origin/workflow\n  Conflict now · risk 0.87\n  1 ahead · 175 behind\n  .github/workflows/tests.yaml", tone: "red" },
+  { t: " origin/automatic-options   At risk        0.55       1       12   -", m: "origin/automatic-options\n  At risk · risk 0.55\n  1 ahead · 12 behind", tone: "amber" },
   { t: "Nothing to merge: origin/stable", tone: "dim" },
   { t: "Risk = early-warning model score (0-1). Conflict now = exact git merge-tree dry run.", tone: "dim" },
 ];
@@ -172,16 +173,23 @@ export default function ResultChapter() {
             <span className="size-2.5 rounded-full bg-white/20" />
             <span className="ml-3 font-mono text-[11px] uppercase text-muted">~/flask · zsh</span>
           </div>
-          <pre className="overflow-x-auto p-6 font-mono md:p-8 text-[11px] leading-relaxed text-ink/85 md:text-[13px]">
+          <pre className="whitespace-pre-wrap break-words p-6 font-mono lg:whitespace-pre md:p-8 text-[11px] leading-relaxed text-ink/85 md:text-[13px]">
             {RUN.map((l, i) => (
-              <span key={i} className={`term-line block ${l.tone ? TONE[l.tone] : ""} ${l.tone === "head" ? "mt-3 first:mt-0" : ""}`}>
-                {l.t}
+              <span key={i} className={`term-line block ${l.tone ? TONE[l.tone] : ""} ${l.tone === "head" ? "mt-3 first:mt-0" : ""} ${l.m !== undefined ? "mt-2 lg:mt-0" : ""}`}>
+                {l.m === undefined ? (
+                  l.t
+                ) : (
+                  <>
+                    <span className="hidden lg:inline">{l.t}</span>
+                    {l.m && <span className="lg:hidden">{l.m}</span>}
+                  </>
+                )}
               </span>
             ))}
           </pre>
         </div>
         <p className="font-mono text-[11px] uppercase text-muted">
-          Real output, recorded 15 Dec 2026 on pallets/flask, a repo the model was never trained on.{" "}
+          Real output, recorded 15 Dec 2026 on pallets/flask, a repo the model was never trained on<span className="lg:hidden"> (table rows stacked to fit your screen)</span>.{" "}
           <a href="https://github.com/Jesse-97/GitRisk" target="_blank" rel="noreferrer" className="text-ink underline-offset-4 hover:underline">
             Code ↗
           </a>

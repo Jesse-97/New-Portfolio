@@ -162,3 +162,9 @@ html.lenis body {
   background: #ededed;
   box-shadow: 0 0 10px 2px rgba(255, 70, 70, 0.8);
 }
+
+/* Nothing on the page may scroll sideways. `clip` (not `hidden`) keeps position: sticky working. */
+html,
+body {
+  overflow-x: clip;
+}
