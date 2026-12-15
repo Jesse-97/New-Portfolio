@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
     line: "A scroll story through a galaxy where every star is a real merge.",
     metric: { value: "3,000", label: "real git/git merges rendered as stars in WebGL" },
     stack: ["Next.js", "React Three Fiber", "GLSL", "GSAP", "Lenis", "Tailwind v4"],
-    image: { src: "/work/portfolio.webp", alt: "The portfolio's hero: the name BROOKE GREEMAN over a galaxy of merges" },
+    image: { src: "/work/portfolio.webp", alt: "The portfolio's spiral galaxy, where each star is a real git merge" },
     links: [{ label: "Code", href: "https://github.com/Jesse-97/New-Portfolio" }],
   },
 ];
