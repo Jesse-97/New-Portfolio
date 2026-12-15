@@ -17,6 +17,8 @@ const HOME = new THREE.Vector3(0, 1.6, 10.5);
 const ORIGIN = new THREE.Vector3(0, 0, 0);
 const UP = new THREE.Vector3(0, 1, 0);
 /** High over the disc, so the galaxy turns under the projects carousel like a record. */
+// Far out and low, so the whole disc sits behind the terminal like a horizon.
+const FAR = new THREE.Vector3(0, 4.2, 12.5);
 const TOP = new THREE.Vector3(0, 11.5, 5.2);
 
 /** Deterministic 0..1 noise from an integer, so the galaxy looks the same on every visit. */
@@ -237,6 +239,7 @@ export default function Galaxy() {
       lookEnd: new THREE.Vector3(),
       right: new THREE.Vector3(),
       fly: 0,
+      out: 0,
       pull: 0,
       base: new THREE.Vector3(),
     }),
@@ -253,14 +256,19 @@ export default function Galaxy() {
     const raw = reducedMotion || !featLocal ? 0 : Math.min(1, dive / 0.45);
     const goal = raw * raw * (3 - 2 * raw);
     rig.fly += (goal - rig.fly) * (1 - Math.exp(-delta * 8));
-    const fly = rig.fly;
+    // After the merge, the terminal chapter pulls the camera back out to a wide, slowly turning view of the
+    // whole galaxy instead of fading it away (out).
+    const oRaw = reducedMotion ? 0 : THREE.MathUtils.clamp(useSite.getState().outro, 0, 1);
+    rig.out += (oRaw * oRaw * (3 - 2 * oRaw) - rig.out) * (1 - Math.exp(-delta * 4));
+    const out = rig.out;
+    const fly = rig.fly * (1 - out);
     // Leaving the hero, the camera swings up over the disc for the projects chapter (pull), and the dive later
     // flies from there into the merge (fly).
     const pRaw = reducedMotion ? 0 : THREE.MathUtils.clamp(proj, 0, 1);
     rig.pull += (pRaw * pRaw * (3 - 2 * pRaw) - rig.pull) * (1 - Math.exp(-delta * 6));
     const pull = rig.pull;
     material.uniforms.uFocus.value = fly;
-    material.uniforms.uDim.value = (1 - 0.45 * pull * (1 - fly)) * (1 - 0.75 * useSite.getState().outro);
+    material.uniforms.uDim.value = (1 - 0.45 * pull * (1 - fly) * (1 - out)) * (1 - 0.15 * out);
 
     if (!reducedMotion) {
       // Calm drift, a slow record-like turn under the projects, a short warp spin mid-swing, and stillness in the merge.
@@ -274,6 +282,7 @@ export default function Galaxy() {
 
     const cam = state.camera;
     rig.base.lerpVectors(HOME, TOP, pull);
+    if (out > 0) rig.base.lerp(FAR, out);
     if (featLocal && fly > 0.0001) {
       g.updateMatrixWorld();
       rig.target.copy(featLocal).applyMatrix4(g.matrixWorld);

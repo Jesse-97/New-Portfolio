@@ -46,7 +46,7 @@ export default function ResultChapter() {
     const fade = ScrollTrigger.create({
       trigger: el,
       start: "top bottom",
-      end: "top 35%",
+      end: "top top",
       onUpdate: (st) => useSite.getState().setOutro(st.progress),
       onLeaveBack: () => useSite.getState().setOutro(0),
     });
@@ -68,7 +68,7 @@ export default function ResultChapter() {
   }, []);
 
   return (
-    <div ref={root} className="relative bg-gradient-to-b from-transparent via-space/80 to-space">
+    <div ref={root} className="relative bg-gradient-to-b from-transparent from-70% to-space">
 
       <section className="flex min-h-svh flex-col justify-center gap-8 px-6 py-32 md:px-8" aria-labelledby="radar-title">
         <p className="font-mono text-xs uppercase text-muted">GitRisk · In use</p>

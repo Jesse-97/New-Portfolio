@@ -356,7 +356,7 @@ export default function Projects() {
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 md:px-8">
         <div>
           <p className="font-mono text-xs uppercase text-muted">01 · Work</p>
-          <h2 className="mt-2 font-display text-5xl uppercase leading-none md:text-7xl">Things I built</h2>
+          <h2 className="mt-2 font-display text-5xl uppercase leading-none md:text-7xl">What I&rsquo;ve built</h2>
         </div>
         <div className="flex items-center gap-1 font-mono text-xs uppercase text-muted">
           <button type="button" onClick={() => api.current.goTo((front - 1 + N) % N)} className="px-3 py-3 hover:text-ink" aria-label="Previous project">

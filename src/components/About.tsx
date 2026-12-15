@@ -9,13 +9,15 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Skill tags on three orbits, drawn in the GitRisk result style: thin violet rings, one glowing red outer ring
  * with a planet on it. The rings draw themselves as the section scrolls in, then the tags arrive ring by ring.
- * Each ring of tags turns at its own speed and the tags counter-turn to stay upright.
+ * The rings of tags turn together and the tags counter-turn to stay upright.
  */
 const ORBITS = [
-  { r: 26, dur: 38, tags: ["Python", "SQL", "C++", "Java"] },
-  { r: 38, dur: 54, tags: ["LightGBM", "scikit-learn", "Pandas", "FAISS", "BGE"] },
-  { r: 50, dur: 72, tags: ["RAG", "FastAPI", "React", "MongoDB", "Streamlit", "Ollama"] },
+  { r: 20, dur: 38, start: 45, tags: ["Python", "SQL", "C++", "Java"] },
+  { r: 31, dur: 54, start: 0, tags: ["LightGBM", "scikit-learn", "Pandas", "FAISS", "BGE"] },
+  { r: 42, dur: 72, start: 30, tags: ["RAG", "FastAPI", "React", "MongoDB", "Streamlit", "Ollama"] },
 ];
+/** The red ring carries only the planet, outside every tag, so the two never cross. */
+const PLANET_R = 52;
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -57,38 +59,49 @@ export default function About() {
         </h2>
         <div className="mt-10 max-w-xl space-y-5 text-lg font-light leading-relaxed text-ink/85">
           <p>
-            I&rsquo;m a third-year Computer Science (AI &amp; ML) student at VIT Chennai. I build models that leave the
-            notebook: trained on real data, tested honestly, and shipped as tools people can actually run.
+            I&rsquo;m a third-year Computer Science (AI &amp; ML) student at VIT Chennai. I chose CS because it&rsquo;s my
+            passion, and to me it means more than a job. It&rsquo;s a way to build tools and systems that people actually
+            use, and that make a real difference to someone.
           </p>
           <p>
-            This summer I interned at Profinch, tuning the retrieval layer of an internal RAG platform. Outside of work,
-            I enjoy sports, photography, drawing and travelling.
+            That&rsquo;s why I build models that leave the notebook: trained on real data, tested honestly, and shipped as
+            something you can run.
+          </p>
+          <p>
+            This summer I interned at Profinch, tuning the retrieval layer of a RAG platform. One month on a real team
+            taught me more than two years of reading notes. Outside of work, I enjoy sports, photography, drawing and
+            travelling.
           </p>
         </div>
       </div>
 
-      <div className="skill-map relative mx-auto aspect-square w-[78%] max-w-[480px] lg:w-[85%]" aria-label="Skills">
+      <div className="skill-map relative mx-auto aspect-square w-[92%] max-w-[480px] lg:w-[85%]" aria-label="Skills">
         <svg viewBox="-55 -55 110 110" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
-          <circle r={12} fill="none" stroke="#A0A0A0" strokeOpacity={0.5} strokeWidth={0.3} strokeDasharray="0.6 1.6" />
-          {ORBITS.map((o, i) => {
-            const outer = i === ORBITS.length - 1;
-            return (
-              <circle
-                key={o.r}
-                className="skill-ring"
-                r={o.r}
-                fill="none"
-                transform="rotate(-90)"
-                stroke={outer ? "#FF4646" : "#7C83FF"}
-                strokeOpacity={outer ? 1 : 0.45}
-                strokeWidth={outer ? 0.6 : 0.3}
-                style={outer ? { filter: "drop-shadow(0 0 1.5px rgba(255,70,70,0.8))" } : undefined}
-              />
-            );
-          })}
+          <circle r={10} fill="none" stroke="#A0A0A0" strokeOpacity={0.5} strokeWidth={0.3} strokeDasharray="0.6 1.6" />
+          {ORBITS.map((o) => (
+            <circle
+              key={o.r}
+              className="skill-ring"
+              r={o.r}
+              fill="none"
+              transform="rotate(-90)"
+              stroke="#7C83FF"
+              strokeOpacity={0.45}
+              strokeWidth={0.3}
+            />
+          ))}
+          <circle
+            className="skill-ring"
+            r={PLANET_R}
+            fill="none"
+            transform="rotate(-90)"
+            stroke="#FF4646"
+            strokeWidth={0.6}
+            style={{ filter: "drop-shadow(0 0 1.5px rgba(255,70,70,0.8))" }}
+          />
           <g className="skill-planet">
             <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite" />
-            <circle cx={50} cy={0} r={1.3} fill="#EDEDED" style={{ filter: "drop-shadow(0 0 2px #FF4646)" }} />
+            <circle cx={PLANET_R} cy={0} r={1.3} fill="#EDEDED" style={{ filter: "drop-shadow(0 0 2px #FF4646)" }} />
           </g>
           <circle className="skill-core" r={1.6} fill="#FF4646" style={{ filter: "drop-shadow(0 0 3px rgba(255,70,70,0.9))" }} />
         </svg>
@@ -100,11 +113,11 @@ export default function About() {
           >
             <div className="orbit absolute inset-0" style={{ animationDuration: `${o.dur}s` }}>
               {o.tags.map((t, i) => {
-                const a = (i / o.tags.length) * Math.PI * 2 + o.r;
+                const a = ((o.start + (i * 360) / o.tags.length) * Math.PI) / 180;
                 return (
                   <span
                     key={t}
-                    className="orbit-tag absolute whitespace-nowrap rounded-full border border-white/10 bg-space/80 px-3 py-1.5 font-mono text-[11px] uppercase text-ink/85"
+                    className="orbit-tag absolute whitespace-nowrap rounded-full border border-white/10 bg-space/80 px-2 py-1 font-mono text-[9px] sm:px-3 sm:py-1.5 sm:text-[11px] uppercase text-ink/85"
                     style={{
                       left: `${50 + 50 * Math.sin(a)}%`,
                       top: `${50 - 50 * Math.cos(a)}%`,
