@@ -189,7 +189,7 @@ export default function ResultChapter() {
           </pre>
         </div>
         <p className="font-mono text-[11px] uppercase text-muted">
-          Real output, recorded 15 Dec 2026 on pallets/flask, a repo the model was never trained on<span className="lg:hidden"> (table rows stacked to fit your screen)</span>.{" "}
+          Real output, recorded 15 Dec 2026 on pallets/flask, a repo the model was never trained on.{" "}
           <a href="https://github.com/Jesse-97/GitRisk" target="_blank" rel="noreferrer" className="text-ink underline-offset-4 hover:underline">
             Code ↗
           </a>

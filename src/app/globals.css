@@ -168,3 +168,18 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* Slim header after the hero: slides in on scroll-up. */
+.site-header {
+  transform: translateY(-100%);
+  transition: transform 0.6s var(--ease-expo);
+}
+.site-header[data-shown="true"] {
+  transform: translateY(0);
+}
+
+/* Repeat visits in the same tab skip the loader's counter; the curtain just fades. */
+html[data-seen] .pl-item,
+html[data-seen] .pl-track {
+  display: none;
+}

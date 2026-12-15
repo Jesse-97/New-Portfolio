@@ -17,6 +17,8 @@ export default function Preloader() {
     const el = root.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The full counter plays once per visit; later page loads in the same tab only wait for the galaxy data.
+    const repeat = document.documentElement.hasAttribute("data-seen");
     const shown = { v: 0 };
     let target = 8;
     let done = false;
@@ -42,7 +44,14 @@ export default function Preloader() {
     const finish = () => {
       if (done) return;
       done = true;
+      try {
+        sessionStorage.setItem("bg-intro", "1");
+      } catch {}
       setReady();
+      if (repeat) {
+        gsap.to(el, { autoAlpha: 0, duration: 0.6, ease: "power2.out", onComplete: () => el.remove() });
+        return;
+      }
       if (reduce) {
         gsap.to(el, { autoAlpha: 0, duration: 0.4, onComplete: () => el.remove() });
         return;
@@ -59,7 +68,7 @@ export default function Preloader() {
     const born = performance.now();
     function maybeFinish() {
       if (target < 100 || Math.round(shown.v) < 100) return;
-      const wait = Math.max(0, 1400 - (performance.now() - born));
+      const wait = repeat ? 0 : Math.max(0, 1400 - (performance.now() - born));
       if (wait) window.setTimeout(finish, wait);
       else finish();
     }

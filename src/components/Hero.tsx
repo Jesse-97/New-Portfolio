@@ -50,7 +50,7 @@ export default function Hero() {
   );
 
   return (
-    <section ref={root} className="relative flex min-h-svh flex-col justify-between px-6 py-6 md:px-8">
+    <section ref={root} id="top" className="relative flex min-h-svh flex-col justify-between px-6 py-6 md:px-8">
       <span className="hud-corner pointer-events-none absolute left-3 top-3 size-4 border-l border-t border-muted/60" />
       <span className="hud-corner pointer-events-none absolute right-3 top-3 size-4 border-r border-t border-muted/60" />
       <span className="hud-corner pointer-events-none absolute bottom-3 left-3 size-4 border-b border-l border-muted/60" />
