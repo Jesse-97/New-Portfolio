@@ -81,7 +81,7 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
 
   if (style === "glass") {
     return (
-      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.02] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
+      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.012] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-lg">
         <span className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-conflict/25 blur-3xl" />
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-muted">{num}</span>
@@ -207,7 +207,7 @@ export default function Projects() {
 
     const layout = () => {
       const w = cards[0]?.offsetWidth ?? 360;
-      radius = (w / 2 / Math.tan(Math.PI / N)) * 1.75;
+      radius = (w / 2 / Math.tan(Math.PI / N)) * 1.5;
       cards.forEach((c, i) => {
         c.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)`;
       });
