@@ -61,8 +61,8 @@ export const PROJECTS: Project[] = [
     name: "F1 Hub 2026",
     line: "A broadcast-style hub for the 2026 season, with a 3D Monaco circuit.",
     metric: { value: "3D", label: "circuit map in React Three Fiber" },
-    poster: "MONACO",
     stack: ["React", "Vite", "React Three Fiber", "Tailwind v4", "Framer Motion"],
+    image: { src: "/work/f1.webp", alt: "F1 Hub's live Monaco circuit beside a live telemetry table" },
     links: [{ label: "Code", href: "https://github.com/Jesse-97/F1" }],
   },
   {
