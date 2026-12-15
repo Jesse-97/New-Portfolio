@@ -103,27 +103,23 @@ export default function ResultChapter() {
 
   return (
     <div ref={root} className="relative bg-gradient-to-b from-transparent via-space/80 to-space">
-      <section className="result grid min-h-svh items-center gap-10 px-6 py-24 md:grid-cols-2 md:px-8" aria-labelledby="result-title">
+      <section className="result grid min-h-svh items-center gap-16 px-6 py-32 md:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20" aria-labelledby="result-title">
         <div>
           <p className="font-mono text-xs uppercase text-muted">GitRisk · The result</p>
           <h3 id="result-title" className="sr-only">
             PR-AUC 0.866 on unseen merges
           </h3>
-          <p className="score mt-4 font-display text-[clamp(6rem,22vw,17rem)] leading-[0.8] text-conflict" aria-hidden="true">
+          <p className="score mt-6 font-display text-[clamp(6rem,20vw,15rem)] leading-[0.8] text-conflict" aria-hidden="true">
             0.866
           </p>
-          <p className="mt-6 max-w-md text-lg font-light leading-snug text-ink/85">
+          <p className="mt-10 max-w-md text-lg font-light leading-relaxed text-ink/85">
             PR-AUC on the newest 600 merges of git/git, which the model never saw in training. Only 11% of them
             conflicted, so blind guessing scores about 0.11.
           </p>
-          <p className="mt-3 max-w-md text-sm text-muted">
-            The best hand-written rule, &ldquo;flag it if the edits overlap&rdquo;, gets 0.600. It catches almost
-            everything, but four in ten of its alarms are false.
-          </p>
         </div>
 
-        <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-center">
-          <svg viewBox="-210 -210 420 420" className="w-full max-w-[420px] overflow-visible" role="img" aria-label="Each model's PR-AUC drawn as an orbit; bigger is better">
+        <div className="flex flex-col items-center gap-12 xl:flex-row xl:items-center xl:gap-16">
+          <svg viewBox="-210 -210 420 420" className="w-full max-w-[380px] shrink-0 overflow-visible" role="img" aria-label="Each model's PR-AUC drawn as an orbit; bigger is better">
             <circle r={BASE_RATE * R} fill="none" stroke="#A0A0A0" strokeOpacity={0.5} strokeDasharray="2 5" />
             {MODELS.map((m) => (
               <circle
@@ -144,14 +140,14 @@ export default function ResultChapter() {
             </g>
             <circle r={3} fill="#EDEDED" />
           </svg>
-          <ol className="legend grid w-full max-w-xs gap-2 font-mono text-[11px] uppercase">
+          <ol className="legend grid w-full max-w-sm gap-3 font-mono text-xs uppercase">
             {[...MODELS].reverse().map((m) => (
-              <li key={m.name} className={`flex justify-between gap-4 border-b border-hairline pb-2 ${m.me ? "text-conflict" : "text-muted"}`}>
+              <li key={m.name} className={`flex justify-between gap-6 border-b border-hairline pb-3 ${m.me ? "text-conflict" : "text-muted"}`}>
                 <span>{m.name}</span>
                 <span className={m.me ? "" : "text-ink/80"}>{m.v.toFixed(3)}</span>
               </li>
             ))}
-            <li className="flex justify-between gap-4 text-muted/70">
+            <li className="flex justify-between gap-6 text-muted/70">
               <span>Blind guess (base rate)</span>
               <span>≈ {BASE_RATE.toFixed(2)}</span>
             </li>
@@ -159,7 +155,7 @@ export default function ResultChapter() {
         </div>
       </section>
 
-      <section className="flex min-h-svh flex-col justify-center gap-6 px-6 py-24 md:px-8" aria-labelledby="radar-title">
+      <section className="flex min-h-svh flex-col justify-center gap-8 px-6 py-32 md:px-8" aria-labelledby="radar-title">
         <p className="font-mono text-xs uppercase text-muted">GitRisk · In use</p>
         <h3 id="radar-title" className="max-w-3xl font-display text-5xl uppercase leading-none md:text-7xl">
           One command, <span className="name-outline">every branch</span>
@@ -176,7 +172,7 @@ export default function ResultChapter() {
             <span className="size-2.5 rounded-full bg-white/20" />
             <span className="ml-3 font-mono text-[11px] uppercase text-muted">~/flask · zsh</span>
           </div>
-          <pre className="overflow-x-auto p-5 font-mono text-[11px] leading-relaxed text-ink/85 md:text-[13px]">
+          <pre className="overflow-x-auto p-6 font-mono md:p-8 text-[11px] leading-relaxed text-ink/85 md:text-[13px]">
             {RUN.map((l, i) => (
               <span key={i} className={`term-line block ${l.tone ? TONE[l.tone] : ""} ${l.tone === "head" ? "mt-3 first:mt-0" : ""}`}>
                 {l.t}

@@ -130,3 +130,35 @@ html.lenis body {
     display: none;
   }
 }
+
+/* About: skill orbits turn; their tags turn back at the same rate so the text stays level. */
+@keyframes orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes orbit-unspin {
+  to {
+    rotate: -360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit {
+    animation: orbit-spin linear infinite;
+  }
+  .orbit-tag {
+    animation: orbit-unspin linear infinite;
+  }
+}
+
+/* Contact: stars thrown by the copy-email button. */
+.burst-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #ededed;
+  box-shadow: 0 0 10px 2px rgba(255, 70, 70, 0.8);
+}
