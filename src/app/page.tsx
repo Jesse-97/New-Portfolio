@@ -14,7 +14,7 @@ export default function Home() {
       <Contact />
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline bg-space px-6 py-8 font-mono text-xs uppercase text-muted md:px-8">
         <span>© 2026 Brooke Greeman</span>
-        <span>Designed &amp; built in Chennai</span>
+        <span>Built to reach the stars ✦</span>
       </footer>
     </main>
   );

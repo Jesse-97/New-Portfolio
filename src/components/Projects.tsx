@@ -81,8 +81,8 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
 
   if (style === "glass") {
     return (
-      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.012] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-lg">
-        <span className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-conflict/25 blur-3xl" />
+      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.012] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] max-md:bg-[#101010]/85 md:backdrop-blur-lg">
+        <span className="pointer-events-none absolute -right-16 -top-16 hidden size-48 rounded-full bg-conflict/25 blur-3xl md:block" />
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-muted">{num}</span>
           {p.showcase && <span className="rounded-full bg-conflict/15 px-2.5 py-1 text-[11px] text-conflict">Featured</span>}
@@ -216,6 +216,21 @@ export default function Projects() {
     ro.observe(st);
     layout();
 
+    // Only spin while the ring is on screen, and only touch a card's style when its value really changes:
+    // phones pay for every style write on six 3D layers.
+    const shownOpacity = cards.map(() => -1);
+    const shownHit = cards.map(() => false);
+    let onScreen = false;
+    const io = new IntersectionObserver(([e]) => {
+      const was = onScreen;
+      onScreen = e.isIntersecting;
+      if (onScreen && !was) {
+        prev = performance.now();
+        raf = requestAnimationFrame(frame);
+      } else if (!onScreen) cancelAnimationFrame(raf);
+    });
+    io.observe(st);
+
     const frame = (now: number) => {
       const dt = Math.min(64, now - prev) / 1000;
       prev = now;
@@ -231,8 +246,17 @@ export default function Projects() {
       cards.forEach((c, i) => {
         const a = ((((i * STEP - rot) % 360) + 540) % 360) - 180;
         const cos = Math.cos((a * Math.PI) / 180);
-        c.style.opacity = String(Math.pow(Math.max(0, cos), 3));
-        c.style.pointerEvents = Math.abs(a) < STEP / 2 ? "auto" : "none";
+        const op = Math.round(Math.pow(Math.max(0, cos), 3) * 100) / 100;
+        if (op !== shownOpacity[i]) {
+          shownOpacity[i] = op;
+          c.style.opacity = String(op);
+          c.style.visibility = op === 0 ? "hidden" : "visible";
+        }
+        const hit = Math.abs(a) < STEP / 2;
+        if (hit !== shownHit[i]) {
+          shownHit[i] = hit;
+          c.style.pointerEvents = hit ? "auto" : "none";
+        }
         if (cos > bestCos) {
           bestCos = cos;
           best = i;
@@ -242,9 +266,8 @@ export default function Projects() {
         shownFront = best;
         setFront(best);
       }
-      raf = requestAnimationFrame(frame);
+      if (onScreen) raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
 
     const goTo = (i: number) => {
       // Take the short way round to card i.
@@ -311,6 +334,7 @@ export default function Projects() {
     st.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       ro.disconnect();
       snap?.kill();
       st.removeEventListener("pointerdown", down);
@@ -356,7 +380,7 @@ export default function Projects() {
         aria-label="Projects. Drag, or use the arrow keys."
         className="relative h-[min(640px,76svh)] cursor-grab touch-pan-y select-none outline-none [perspective:2200px] active:cursor-grabbing"
       >
-        <div ref={ring} className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]">
+        <div ref={ring} className="absolute left-1/2 top-1/2 will-change-transform [transform-style:preserve-3d]">
           {PROJECTS.map((p, i) => (
             <div
               key={p.slug}

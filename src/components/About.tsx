@@ -10,8 +10,8 @@ export default function About() {
     <section id="about" className="relative grid min-h-svh items-center gap-16 bg-space px-6 py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
       <div>
         <p className="font-mono text-xs uppercase text-muted">03 · About</p>
-        <h2 id="about-title" className="mt-4 flex flex-col gap-3 font-display text-6xl uppercase leading-none md:gap-4 md:text-8xl" aria-label="Hi, I'm Brooke">
-          <span aria-hidden="true">Hi, I&rsquo;m</span>
+        <h2 id="about-title" className="mt-4 flex flex-col gap-3 font-display text-6xl uppercase leading-none md:gap-4 md:text-8xl" aria-label="Hey, I'm Brooke">
+          <span aria-hidden="true">Hey, I&rsquo;m</span>
           <span className="name-outline" aria-hidden="true">
             {"Brooke".split("").map((c, i) => (
               <span key={i} className="char inline-block">
