@@ -1,0 +1,77 @@
+export type Project = {
+  slug: string;
+  name: string;
+  line: string;
+  metric: { value: string; label: string };
+  stack: string[];
+  image?: { src: string; alt: string; tone?: "chart" };
+  links: { label: string; href: string }[];
+  /** Big outlined text for projects with no screenshot. */
+  poster?: string;
+  /** GitRisk opens its in-page showcase instead of a link. */
+  showcase?: boolean;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "gitrisk",
+    name: "GitRisk",
+    line: "Predicts which git merges will conflict, before anyone runs them.",
+    metric: { value: "0.866", label: "PR-AUC on unseen merges, vs 0.600 for the best rule" },
+    stack: ["Python", "LightGBM", "git merge-tree", "Streamlit", "pipx CLI"],
+    poster: "345 / 3,000",
+    links: [{ label: "Code", href: "https://github.com/Jesse-97/GitRisk" }],
+    showcase: true,
+  },
+  {
+    slug: "lexrag",
+    name: "LexRAG",
+    line: "Legal Q&A that cites the exact clause it used, or says it doesn't know.",
+    metric: { value: "Clause-level", label: "citations, with a confidence gate before the LLM" },
+    stack: ["FastAPI", "React", "MongoDB", "BGE", "FAISS", "MiniLM reranker", "Ollama"],
+    image: { src: "/work/lexrag.webp", alt: "LexRAG answering a question about a law firm's duties, marked high confidence" },
+    links: [{ label: "Code", href: "https://github.com/Jesse-97/Orion" }],
+  },
+  {
+    slug: "churn",
+    name: "Churn prediction",
+    line: "Flags which telecom customers are about to leave, and shows why.",
+    metric: { value: "0.83", label: "ROC-AUC on 7,032 customers" },
+    stack: ["XGBoost", "SHAP", "SMOTE", "FastAPI", "Streamlit"],
+    image: { src: "/work/churn.webp", alt: "SHAP chart: month-to-month contracts drive churn the most", tone: "chart" },
+    links: [
+      { label: "Live", href: "https://churn-prediction-6iyp6zbysqzo6yju8biqdk.streamlit.app/" },
+      { label: "Code", href: "https://github.com/Jesse-97/churn-prediction" },
+    ],
+  },
+  {
+    slug: "sentiment",
+    name: "Whatson",
+    line: "Reads the mood of a topic on Twitter, with two sentiment models checking each other.",
+    metric: { value: "1,200", label: "IPL tweets scored by VADER and TextBlob" },
+    poster: "58% +",
+    stack: ["Python", "VADER", "TextBlob", "Pandas", "Streamlit"],
+    links: [
+      { label: "Live", href: "https://whatson.streamlit.app/" },
+      { label: "Code", href: "https://github.com/Jesse-97/Sentiment-dashboard" },
+    ],
+  },
+  {
+    slug: "f1",
+    name: "F1 Hub 2026",
+    line: "A broadcast-style hub for the 2026 season, with a 3D Monaco circuit.",
+    metric: { value: "3D", label: "circuit map in React Three Fiber" },
+    poster: "MONACO",
+    stack: ["React", "Vite", "React Three Fiber", "Tailwind v4", "Framer Motion"],
+    links: [{ label: "Code", href: "https://github.com/Jesse-97/F1" }],
+  },
+  {
+    slug: "voting",
+    name: "Vision Voting",
+    line: "Create a poll, share it, and watch the votes chart themselves.",
+    metric: { value: "Full stack", label: "React front end, Express and Prisma API, bcrypt auth" },
+    stack: ["React", "Express", "Prisma", "bcrypt"],
+    image: { src: "/work/voting.webp", alt: "Vision's glowing V logo" },
+    links: [{ label: "Code", href: "https://github.com/Jesse-97/Voting-System" }],
+  },
+];

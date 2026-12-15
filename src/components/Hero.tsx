@@ -11,7 +11,7 @@ gsap.registerPlugin(SplitText, useGSAP);
 
 const NAV = [
   { href: "#work", label: "Work" },
-  { href: "https://github.com/Jesse-97/GitRisk", label: "GitRisk" },
+  { href: "#gitrisk", label: "GitRisk" },
   { href: "/cv.pdf", label: "CV" },
   { href: "#contact", label: "Get in touch" },
 ];
@@ -78,7 +78,9 @@ export default function Hero() {
           </span>
         </h1>
         <div className="hero-fade flex flex-wrap items-end justify-between gap-4 font-mono text-xs uppercase text-muted">
-          <span>Data · ML · the software around them</span>
+          <a href="https://github.com/Jesse-97" target="_blank" rel="noreferrer" className="group -mb-3 py-3 transition-colors hover:text-ink">
+            I build models that leave the notebook <span className="inline-block transition-transform group-hover:translate-x-1">↗</span>
+          </a>
           <span className="hidden pointer-fine:inline">Hover a star to read its merge.</span>
           <span>Scroll to descend ↓</span>
         </div>

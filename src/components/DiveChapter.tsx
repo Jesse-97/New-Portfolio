@@ -87,13 +87,13 @@ export default function DiveChapter() {
   const r = featured ? rows(featured.features) : null;
 
   return (
-    <section ref={root} id="work" className="relative h-[420vh]" aria-label="One merge, up close">
+    <section ref={root} id="dive" className="relative h-[420vh]" aria-label="One merge, up close">
       <div className="sticky top-0 flex h-svh flex-col justify-between px-6 py-6 md:px-8">
         {/* Phase 1: the flight in. */}
         <div
           className={`max-w-md transition-all duration-700 ease-[var(--ease-expo)] ${phase === 1 ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
         >
-          <p className="font-mono text-xs uppercase text-muted">02 · Dive</p>
+          <p className="font-mono text-xs uppercase text-muted">GitRisk · Dive</p>
           <p className="mt-3 text-2xl font-light leading-snug md:text-3xl">
             One of the <span className="text-conflict">345</span> merges that broke. Let&apos;s look inside it.
           </p>
@@ -107,7 +107,7 @@ export default function DiveChapter() {
           {featured && r && (
             <>
               <p className="font-mono text-xs uppercase text-muted">
-                03 · One merge · {featured.sha} · {featured.date}
+                GitRisk · One merge · {featured.sha} · {featured.date}
               </p>
               <p className="mt-2 font-mono text-sm text-ink">{featured.subject}</p>
               <p className="mt-4 text-lg font-light leading-snug">
