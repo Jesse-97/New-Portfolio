@@ -30,6 +30,8 @@ type State = {
   ready: boolean;
   /** 0..1 progress through the dive and one-merge chapters, written by ScrollTrigger. */
   dive: number;
+  /** 0..1 progress of the pull-out into the projects chapter. */
+  proj: number;
   hovered: number | null;
   tier: Tier;
   reducedMotion: boolean;
@@ -39,6 +41,7 @@ type State = {
   setSceneReady: () => void;
   setReady: () => void;
   setDive: (d: number) => void;
+  setProj: (p: number) => void;
   setHovered: (i: number | null) => void;
   setTier: (t: Tier) => void;
   setReducedMotion: (r: boolean) => void;
@@ -51,6 +54,7 @@ export const useSite = create<State>((set) => ({
   sceneReady: false,
   ready: false,
   dive: 0,
+  proj: 0,
   hovered: null,
   tier: "high",
   reducedMotion: false,
@@ -60,6 +64,7 @@ export const useSite = create<State>((set) => ({
   setSceneReady: () => set({ sceneReady: true }),
   setReady: () => set({ ready: true }),
   setDive: (dive) => set({ dive }),
+  setProj: (proj) => set({ proj }),
   setHovered: (hovered) => set({ hovered }),
   setTier: (tier) => set({ tier }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),

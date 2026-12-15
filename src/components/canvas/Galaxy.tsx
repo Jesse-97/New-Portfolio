@@ -16,6 +16,8 @@ const LOW_TIER_POINTS = 1000;
 const HOME = new THREE.Vector3(0, 1.6, 10.5);
 const ORIGIN = new THREE.Vector3(0, 0, 0);
 const UP = new THREE.Vector3(0, 1, 0);
+/** High over the disc, so the galaxy turns under the projects carousel like a record. */
+const TOP = new THREE.Vector3(0, 11.5, 5.2);
 
 /** Deterministic 0..1 noise from an integer, so the galaxy looks the same on every visit. */
 function hash(i: number, salt: number) {
@@ -90,6 +92,7 @@ const vertexShader = /* glsl */ `
   uniform float uTwinkle;
   uniform float uFeatured;
   uniform float uFocus;
+  uniform float uDim;
   attribute vec3 aScatter;
   attribute vec3 aColor;
   attribute float aSize;
@@ -113,7 +116,7 @@ const vertexShader = /* glsl */ `
     gl_PointSize = s * uPixelRatio * (9.0 / -mv.z);
     float me = step(abs(aIndex - uFeatured), 0.5);
     // While diving, every other star fades back and shrinks so the featured merge carries the frame.
-    vDim = mix(1.0, mix(0.18, 1.0, me), uFocus);
+    vDim = mix(1.0, mix(0.18, 1.0, me), uFocus) * uDim;
     gl_PointSize *= mix(1.0, mix(0.55, 1.6, me), uFocus);
     vColor = mix(aColor, vec3(1.0), vHover * 0.6);
   }
@@ -174,6 +177,7 @@ export default function Galaxy() {
           uTwinkle: { value: 1 },
           uFeatured: { value: -1 },
           uFocus: { value: 0 },
+          uDim: { value: 1 },
         },
       }),
     [],
@@ -233,6 +237,8 @@ export default function Galaxy() {
       lookEnd: new THREE.Vector3(),
       right: new THREE.Vector3(),
       fly: 0,
+      pull: 0,
+      base: new THREE.Vector3(),
     }),
     [],
   );
@@ -242,21 +248,32 @@ export default function Galaxy() {
     material.uniforms.uPixelRatio.value = gl.getPixelRatio();
     const g = group.current;
     if (!g) return;
-    const { pointer, dive } = useSite.getState();
+    const { pointer, dive, proj } = useSite.getState();
     // Scroll drives the flight; the camera follows the finger, so no easing beyond a light smoothing.
     const raw = reducedMotion || !featLocal ? 0 : Math.min(1, dive / 0.45);
     const goal = raw * raw * (3 - 2 * raw);
     rig.fly += (goal - rig.fly) * (1 - Math.exp(-delta * 8));
     const fly = rig.fly;
+    // Leaving the hero, the camera swings up over the disc for the projects chapter (pull), and the dive later
+    // flies from there into the merge (fly).
+    const pRaw = reducedMotion ? 0 : THREE.MathUtils.clamp(proj, 0, 1);
+    rig.pull += (pRaw * pRaw * (3 - 2 * pRaw) - rig.pull) * (1 - Math.exp(-delta * 6));
+    const pull = rig.pull;
     material.uniforms.uFocus.value = fly;
+    material.uniforms.uDim.value = 1 - 0.45 * pull * (1 - fly);
 
-    if (!reducedMotion) g.rotation.y += delta * 0.035 * (1 - fly);
+    if (!reducedMotion) {
+      // Calm drift, a slow record-like turn under the projects, a short warp spin mid-swing, and stillness in the merge.
+      const turn = 0.035 + 0.035 * pull + 0.9 * Math.sin(Math.PI * pull);
+      g.rotation.y += delta * turn * (1 - fly);
+    }
     const ease = 1 - Math.exp(-delta * 2.5);
     const lean = 1 - fly;
     g.rotation.x += (0.32 + pointer.y * 0.12 * lean - g.rotation.x) * ease;
     g.rotation.z += (pointer.x * -0.08 * lean - g.rotation.z) * ease;
 
     const cam = state.camera;
+    rig.base.lerpVectors(HOME, TOP, pull);
     if (featLocal && fly > 0.0001) {
       g.updateMatrixWorld();
       rig.target.copy(featLocal).applyMatrix4(g.matrixWorld);
@@ -265,17 +282,18 @@ export default function Galaxy() {
       const aspect = state.size.width / state.size.height;
       const portrait = aspect < 1;
       const dist = portrait ? Math.max(2.4, 0.7 / (Math.tan(THREE.MathUtils.degToRad(25)) * aspect)) : 2.4;
-      rig.end.copy(HOME).sub(rig.target).normalize().multiplyScalar(dist).add(rig.target);
+      rig.end.copy(rig.base).sub(rig.target).normalize().multiplyScalar(dist).add(rig.target);
       // Landscape: aim left of the star so it sits right of centre, clear of the panel on the left.
       rig.right.copy(rig.target).sub(rig.end).normalize().cross(UP).normalize();
       rig.lookEnd.copy(rig.target).addScaledVector(rig.right, portrait ? -0.5 : -0.82);
       if (portrait) rig.lookEnd.y -= dist * 0.22;
-      cam.position.lerpVectors(HOME, rig.end, fly);
+      cam.position.lerpVectors(rig.base, rig.end, fly);
       rig.look.lerpVectors(ORIGIN, rig.lookEnd, fly);
     } else {
-      cam.position.copy(HOME);
+      cam.position.copy(rig.base);
       rig.look.copy(ORIGIN);
     }
+
     cam.lookAt(rig.look);
   });
 

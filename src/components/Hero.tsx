@@ -32,7 +32,15 @@ export default function Hero() {
           .from(last.chars, { yPercent: -40, autoAlpha: 0, duration: 1.2, stagger: 0.04 }, "<0.15")
           .from(".hero-fade", { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, "-=0.7")
           .from(".hud-corner", { autoAlpha: 0, scale: 0.6, duration: 0.8, stagger: 0.05 }, "<");
+        const exit = gsap.to(".hero-name", {
+          yPercent: -18,
+          autoAlpha: 0,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom 30%", scrub: true },
+        });
         return () => {
+          exit.scrollTrigger?.kill();
+          exit.kill();
           first.revert();
           last.revert();
         };
@@ -53,7 +61,7 @@ export default function Hero() {
           <span className="text-ink">BG / Observatory</span>
           <span>3,000 merges · git/git</span>
         </div>
-        <nav aria-label="Main" className="flex gap-1">
+        <nav aria-label="Main" className="flex flex-wrap justify-end gap-x-1 whitespace-nowrap">
           {NAV.map((n) => (
             <Magnetic key={n.label}>
               <a href={n.href} className="block px-3 py-3 transition-colors duration-300 hover:text-ink">
@@ -71,16 +79,14 @@ export default function Hero() {
       </header>
 
       <div className="flex flex-col gap-6 pb-4">
-        <h1 className="flex flex-col font-display uppercase leading-[0.82] tracking-[-0.01em]">
+        <h1 className="hero-name flex flex-col font-display uppercase leading-[0.82] tracking-[-0.01em]">
           <span className="name-first text-[clamp(4rem,22vw,19rem)] text-ink">Brooke</span>
           <span className="name-last name-outline self-end text-[clamp(4rem,22vw,19rem)]" aria-label="Greeman">
             Greeman
           </span>
         </h1>
         <div className="hero-fade flex flex-wrap items-end justify-between gap-4 font-mono text-xs uppercase text-muted">
-          <a href="https://github.com/Jesse-97" target="_blank" rel="noreferrer" className="group -mb-3 py-3 transition-colors hover:text-ink">
-            I build models that leave the notebook <span className="inline-block transition-transform group-hover:translate-x-1">↗</span>
-          </a>
+          <span>Raised in Kollam · Building in Chennai</span>
           <span className="hidden pointer-fine:inline">Hover a star to read its merge.</span>
           <span>Scroll to descend ↓</span>
         </div>
