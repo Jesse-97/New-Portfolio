@@ -70,7 +70,7 @@ export default function ResultChapter() {
   return (
     <div ref={root} className="relative bg-gradient-to-b from-space/30 via-space/55 to-space">
 
-      <section className="flex flex-col justify-center gap-8 px-6 py-24 md:px-8 lg:py-32" aria-labelledby="radar-title">
+      <section className="flex min-h-svh flex-col justify-center gap-8 px-6 py-32 md:px-8" aria-labelledby="radar-title">
         <p className="font-mono text-xs uppercase text-muted">GitRisk · In use</p>
         <h3 id="radar-title" className="max-w-3xl font-display text-5xl uppercase leading-none md:text-7xl">
           One command, <span className="name-outline">every branch</span>
@@ -85,9 +85,9 @@ export default function ResultChapter() {
             <span className="size-2.5 rounded-full bg-conflict/80" />
             <span className="size-2.5 rounded-full bg-white/20" />
             <span className="size-2.5 rounded-full bg-white/20" />
-            <span className="ml-3 font-mono text-[11px] uppercase text-muted">~/flask · zsh</span>
+            <span className="ml-3 font-mono text-[0.6875rem] uppercase text-muted">~/flask · zsh</span>
           </div>
-          <pre className="whitespace-pre-wrap break-words p-6 font-mono lg:whitespace-pre md:p-8 text-[11px] leading-relaxed text-ink/85 md:text-[13px]">
+          <pre className="whitespace-pre-wrap break-words p-6 font-mono lg:whitespace-pre md:p-8 text-[0.6875rem] leading-relaxed text-ink/85 md:text-[0.8125rem]">
             {RUN.map((l, i) => (
               <span key={i} className={`term-line block ${l.tone ? TONE[l.tone] : ""} ${l.tone === "head" ? "mt-3 first:mt-0" : ""} ${l.m !== undefined ? "mt-2 lg:mt-0" : ""}`}>
                 {l.m === undefined ? (
@@ -102,7 +102,7 @@ export default function ResultChapter() {
             ))}
           </pre>
         </div>
-        <p className="font-mono text-[11px] uppercase text-muted">
+        <p className="font-mono text-[0.6875rem] uppercase text-muted">
           Real output, recorded 15 Dec 2026 on pallets/flask, a repo the model was never trained on.{" "}
           <a href="https://github.com/Jesse-97/GitRisk" target="_blank" rel="noreferrer" className="text-ink underline-offset-4 hover:underline">
             Code ↗

@@ -44,7 +44,7 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={root} id="about" className="relative grid overflow-x-clip items-center gap-16 bg-space px-6 py-24 lg:py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
+    <section ref={root} id="about" className="relative grid overflow-x-clip min-h-svh items-center gap-16 bg-space px-6 py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
       <div>
         <p className="font-mono text-xs uppercase text-muted">03 · About</p>
         <h2 id="about-title" className="mt-4 flex flex-col gap-3 font-display text-6xl uppercase leading-none md:gap-4 md:text-8xl" aria-label="Hey, I'm Brooke">
@@ -117,7 +117,7 @@ export default function About() {
                 return (
                   <span
                     key={t}
-                    className="orbit-tag absolute whitespace-nowrap rounded-full border border-white/10 bg-space/80 px-2 py-1 font-mono text-[9px] sm:px-3 sm:py-1.5 sm:text-[11px] uppercase text-ink/85"
+                    className="orbit-tag absolute whitespace-nowrap rounded-full border border-white/10 bg-space/80 px-2 py-1 font-mono text-[0.5625rem] sm:px-3 sm:py-1.5 sm:text-[0.6875rem] uppercase text-ink/85"
                     style={{
                       left: `${50 + 50 * Math.sin(a)}%`,
                       top: `${50 - 50 * Math.cos(a)}%`,

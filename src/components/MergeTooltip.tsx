@@ -25,7 +25,7 @@ export default function MergeTooltip() {
       ref={box}
       role="status"
       aria-live="polite"
-      className={`pointer-events-none fixed left-0 top-0 z-40 border border-hairline bg-space/80 px-3 py-2 font-mono text-[11px] uppercase leading-relaxed tracking-wide text-ink backdrop-blur-sm transition-opacity duration-200 ${show ? "opacity-100" : "opacity-0"}`}
+      className={`pointer-events-none fixed left-0 top-0 z-40 border border-hairline bg-space/80 px-3 py-2 font-mono text-[0.6875rem] uppercase leading-relaxed tracking-wide text-ink backdrop-blur-sm transition-opacity duration-200 ${show ? "opacity-100" : "opacity-0"}`}
     >
       {show && (
         <>

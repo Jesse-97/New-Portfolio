@@ -5,7 +5,7 @@ import ResultChapter from "./ResultChapter";
 export default function GitRiskShowcase() {
   return (
     <div id="gitrisk">
-      <section className="flex flex-col justify-end gap-8 px-6 pb-16 pt-40 md:px-8" aria-labelledby="gitrisk-title">
+      <section className="flex min-h-svh flex-col justify-end gap-8 px-6 pb-16 md:px-8" aria-labelledby="gitrisk-title">
         <p className="font-mono text-xs uppercase text-muted">02 · Deep dive</p>
         <h2 id="gitrisk-title" className="font-display text-[clamp(4.5rem,16vw,15rem)] uppercase leading-[0.85]">
           Git<span className="name-outline">Risk</span>

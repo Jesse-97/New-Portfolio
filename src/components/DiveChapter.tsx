@@ -116,7 +116,7 @@ export default function DiveChapter() {
                 They still collided.
               </p>
 
-              <table className="mt-5 hidden w-full font-mono text-[11px] uppercase md:table">
+              <table className="mt-5 hidden w-full font-mono text-[0.6875rem] uppercase md:table">
                 <thead className="text-muted">
                   <tr>
                     <th className="pb-2 text-left font-normal">Each side</th>
@@ -139,7 +139,7 @@ export default function DiveChapter() {
                 </tbody>
               </table>
 
-              <dl className="mt-4 hidden grid-cols-[1fr_auto] md:grid gap-x-4 font-mono text-[11px] uppercase">
+              <dl className="mt-4 hidden grid-cols-[1fr_auto] md:grid gap-x-4 font-mono text-[0.6875rem] uppercase">
                 {r.shared.map(([k, v]) => (
                   <div key={k} className="contents">
                     <dt className="border-t border-hairline py-1.5 text-muted">{k}</dt>
@@ -161,7 +161,7 @@ export default function DiveChapter() {
                 </span>
               </div>
               <p
-                className={`mt-2 font-mono text-[10px] uppercase leading-relaxed text-muted/70 transition-opacity duration-700 ${phase === 3 ? "opacity-100" : "opacity-0"}`}
+                className={`mt-2 font-mono text-[0.625rem] uppercase leading-relaxed text-muted/70 transition-opacity duration-700 ${phase === 3 ? "opacity-100" : "opacity-0"}`}
               >
                 This merge was in the training data, so its score is not a test. On merges it never saw, GitRisk
                 reaches 0.866 PR-AUC.

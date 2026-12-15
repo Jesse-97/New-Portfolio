@@ -38,7 +38,7 @@ function Visual({ p, className = "" }: { p: Project; className?: string }) {
 
 function Links({ p, tone }: { p: Project; tone: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-3 font-mono text-[11px] uppercase ${tone}`}>
+    <div className={`flex flex-wrap items-center gap-x-3 font-mono text-[0.6875rem] uppercase ${tone}`}>
       {p.showcase && (
         <button type="button" onClick={flyIntoGitRisk} className="py-2 text-conflict transition-colors hover:text-ink">
           Fly into one merge →
@@ -61,9 +61,9 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
   if (style === "editorial") {
     return (
       <article className="flex h-full flex-col bg-[#0d0d0d] p-6">
-        <p className="font-mono text-[11px] uppercase text-muted">{num}</p>
+        <p className="font-mono text-[0.6875rem] uppercase text-muted">{num}</p>
         <h3 className="mt-3 font-serif text-5xl italic leading-[0.95] text-ink">{p.name}</h3>
-        <p className="mt-3 text-[15px] font-light leading-relaxed text-ink/80">{p.line}</p>
+        <p className="mt-3 text-[0.9375rem] font-light leading-relaxed text-ink/80">{p.line}</p>
         <div className="mt-5 aspect-[16/10] overflow-hidden">
           <Visual p={p} />
         </div>
@@ -84,8 +84,8 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
       <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.012] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] max-md:bg-[#101010]/85 md:backdrop-blur-lg">
         <span className="pointer-events-none absolute -right-16 -top-16 hidden size-48 rounded-full bg-conflict/25 blur-3xl md:block" />
         <div className="flex items-center justify-between">
-          <span className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-muted">{num}</span>
-          {p.showcase && <span className="rounded-full bg-conflict/15 px-2.5 py-1 text-[11px] text-conflict">Featured</span>}
+          <span className="rounded-full border border-white/10 px-2.5 py-1 text-[0.6875rem] text-muted">{num}</span>
+          {p.showcase && <span className="rounded-full bg-conflict/15 px-2.5 py-1 text-[0.6875rem] text-conflict">Featured</span>}
         </div>
         <h3 className="mt-4 text-3xl font-semibold tracking-tight text-ink">{p.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink/70">{p.line}</p>
@@ -96,7 +96,7 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
         <p className="text-xs text-muted">{p.metric.label}</p>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {stack.map((s) => (
-            <li key={s} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-ink/80">
+            <li key={s} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[0.6875rem] text-ink/80">
               {s}
             </li>
           ))}
@@ -116,10 +116,10 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
         <div className="relative p-5">
-          <p className="font-mono text-[11px] uppercase text-conflict">{num}</p>
+          <p className="font-mono text-[0.6875rem] uppercase text-conflict">{num}</p>
           <h3 className="mt-1 font-display text-[4.2rem] uppercase leading-[0.85] text-ink">{p.name}</h3>
           <p className="mt-3 text-sm leading-snug text-ink/85">{p.line}</p>
-          <p className="mt-3 font-mono text-[11px] uppercase text-muted">
+          <p className="mt-3 font-mono text-[0.6875rem] uppercase text-muted">
             <span className="text-ink">{p.metric.value}</span> · {p.metric.label}
           </p>
           <div className="mt-2">
@@ -133,20 +133,20 @@ function Card({ p, i, style }: { p: Project; i: number; style: CardStyle }) {
   // A · HUD: the site's own voice. Anton names, mono labels, hairlines.
   return (
     <article className="flex h-full flex-col border border-hairline bg-space/90 p-5">
-      <div className="flex justify-between font-mono text-[11px] uppercase text-muted">
+      <div className="flex justify-between font-mono text-[0.6875rem] uppercase text-muted">
         <span>{num}</span>
         {p.showcase && <span className="text-conflict">● Featured</span>}
       </div>
       <h3 className="mt-2 font-display text-5xl uppercase leading-none text-ink">{p.name}</h3>
-      <p className="mt-2 text-[15px] font-light leading-snug text-ink/85">{p.line}</p>
+      <p className="mt-2 text-[0.9375rem] font-light leading-snug text-ink/85">{p.line}</p>
       <div className="mt-4 aspect-[16/10] overflow-hidden border border-hairline">
         <Visual p={p} />
       </div>
       <p className="mt-4 font-display text-4xl leading-none text-ink">{p.metric.value}</p>
-      <p className="mt-1 font-mono text-[10px] uppercase leading-relaxed text-muted">{p.metric.label}</p>
+      <p className="mt-1 font-mono text-[0.625rem] uppercase leading-relaxed text-muted">{p.metric.label}</p>
       <ul className="mt-3 flex flex-wrap gap-1">
         {stack.map((s) => (
-          <li key={s} className="border border-hairline px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted">
+          <li key={s} className="border border-hairline px-1.5 py-0.5 font-mono text-[0.625rem] uppercase text-muted">
             {s}
           </li>
         ))}
@@ -352,7 +352,7 @@ export default function Projects() {
   };
 
   return (
-    <section ref={root} id="work" className="relative flex flex-col justify-center gap-4 overflow-hidden py-16 lg:py-24">
+    <section ref={root} id="work" className="relative flex min-h-svh flex-col justify-center gap-4 overflow-hidden py-16">
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 md:px-8">
         <div>
           <p className="font-mono text-xs uppercase text-muted">01 · Work</p>

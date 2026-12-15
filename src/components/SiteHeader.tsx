@@ -75,7 +75,7 @@ export default function SiteHeader() {
     <>
       <header
         ref={bar}
-        className="site-header fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 border-b border-white/[0.06] bg-space/75 px-6 py-3 font-mono text-[11px] uppercase text-muted backdrop-blur-md md:px-8"
+        className="site-header fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 border-b border-white/[0.06] bg-space/75 px-6 py-3 font-mono text-[0.6875rem] uppercase text-muted backdrop-blur-md md:px-8"
       >
         <a href="#top" className="py-2 text-ink transition-colors hover:text-conflict" aria-label="Back to the top">
           BG ✦
@@ -90,7 +90,7 @@ export default function SiteHeader() {
       </header>
       <p
         aria-hidden="true"
-        className="pointer-events-none fixed bottom-5 right-6 z-30 font-mono text-[11px] uppercase text-muted transition-opacity duration-500 md:right-8"
+        className="pointer-events-none fixed bottom-5 right-6 z-30 font-mono text-[0.6875rem] uppercase text-muted transition-opacity duration-500 md:right-8"
         style={{ opacity: current >= 0 ? 1 : 0 }}
       >
         <span className="text-ink">{String(Math.max(current, 0) + 1).padStart(2, "0")}</span> / {String(SECTIONS.length).padStart(2, "0")}
