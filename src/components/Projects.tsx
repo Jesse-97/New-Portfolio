@@ -217,7 +217,7 @@ export default function Projects() {
     layout();
 
     // Only spin while the ring is on screen, and only touch a card's style when its value really changes:
-    // phones pay for every style write on six 3D layers.
+    // phones pay for every style write on every 3D layer.
     const shownOpacity = cards.map(() => -1);
     const shownHit = cards.map(() => false);
     let onScreen = false;

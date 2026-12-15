@@ -74,4 +74,13 @@ export const PROJECTS: Project[] = [
     image: { src: "/work/voting.webp", alt: "Vision's glowing V logo" },
     links: [{ label: "Code", href: "https://github.com/Jesse-97/Voting-System" }],
   },
+  {
+    slug: "portfolio",
+    name: "This portfolio",
+    line: "A scroll story through a galaxy where every star is a real merge.",
+    metric: { value: "3,000", label: "real git/git merges rendered as stars in WebGL" },
+    stack: ["Next.js", "React Three Fiber", "GLSL", "GSAP", "Lenis", "Tailwind v4"],
+    image: { src: "/work/portfolio.webp", alt: "The portfolio's hero: the name BROOKE GREEMAN over a galaxy of merges" },
+    links: [{ label: "Code", href: "https://github.com/Jesse-97/New-Portfolio" }],
+  },
 ];
