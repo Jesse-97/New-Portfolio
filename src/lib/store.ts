@@ -32,6 +32,8 @@ type State = {
   dive: number;
   /** 0..1 progress of the pull-out into the projects chapter. */
   proj: number;
+  /** 0..1 fade of the 3D scene as the result chapters take over. */
+  outro: number;
   hovered: number | null;
   tier: Tier;
   reducedMotion: boolean;
@@ -42,6 +44,7 @@ type State = {
   setReady: () => void;
   setDive: (d: number) => void;
   setProj: (p: number) => void;
+  setOutro: (o: number) => void;
   setHovered: (i: number | null) => void;
   setTier: (t: Tier) => void;
   setReducedMotion: (r: boolean) => void;
@@ -55,6 +58,7 @@ export const useSite = create<State>((set) => ({
   ready: false,
   dive: 0,
   proj: 0,
+  outro: 0,
   hovered: null,
   tier: "high",
   reducedMotion: false,
@@ -65,6 +69,7 @@ export const useSite = create<State>((set) => ({
   setReady: () => set({ ready: true }),
   setDive: (dive) => set({ dive }),
   setProj: (proj) => set({ proj }),
+  setOutro: (outro) => set({ outro }),
   setHovered: (hovered) => set({ hovered }),
   setTier: (tier) => set({ tier }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),

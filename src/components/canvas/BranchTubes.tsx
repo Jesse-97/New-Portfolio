@@ -45,12 +45,12 @@ export default function BranchTubes({ at }: { at: THREE.Vector3 }) {
   useFrame((state) => {
     const g = root.current;
     if (!g) return;
-    const d = useSite.getState().dive;
+    const { dive: d, outro } = useSite.getState();
     // Face the camera: undo the galaxy's rotation, then take the camera's.
     g.parent?.getWorldQuaternion(parentQ);
     g.quaternion.copy(parentQ.invert()).multiply(state.camera.quaternion);
 
-    const show = THREE.MathUtils.smoothstep(d, 0.38, 0.48);
+    const show = THREE.MathUtils.smoothstep(d, 0.38, 0.48) * (1 - outro);
     const draw = THREE.MathUtils.clamp((d - 0.45) / 0.35, 0, 1);
     const cut = (k: number) => Math.floor((parts.count * k) / 6) * 6;
     parts.main.setDrawRange(0, cut(draw));
@@ -63,7 +63,7 @@ export default function BranchTubes({ at }: { at: THREE.Vector3 }) {
     if (p) {
       const beat = 1 + 0.35 * Math.max(0, Math.sin(state.clock.elapsedTime * 5));
       p.scale.setScalar(hit * beat);
-      parts.hitMat.opacity = hit;
+      parts.hitMat.opacity = hit * (1 - outro);
     }
   });
 

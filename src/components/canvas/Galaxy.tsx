@@ -260,7 +260,7 @@ export default function Galaxy() {
     rig.pull += (pRaw * pRaw * (3 - 2 * pRaw) - rig.pull) * (1 - Math.exp(-delta * 6));
     const pull = rig.pull;
     material.uniforms.uFocus.value = fly;
-    material.uniforms.uDim.value = 1 - 0.45 * pull * (1 - fly);
+    material.uniforms.uDim.value = (1 - 0.45 * pull * (1 - fly)) * (1 - 0.75 * useSite.getState().outro);
 
     if (!reducedMotion) {
       // Calm drift, a slow record-like turn under the projects, a short warp spin mid-swing, and stillness in the merge.

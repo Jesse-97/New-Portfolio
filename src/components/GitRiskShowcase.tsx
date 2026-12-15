@@ -1,4 +1,5 @@
 import DiveChapter from "./DiveChapter";
+import ResultChapter from "./ResultChapter";
 
 /** The GitRisk deep dive: an intro screen, then the scroll-driven flight into one real merge. */
 export default function GitRiskShowcase() {
@@ -30,6 +31,7 @@ export default function GitRiskShowcase() {
         <p className="font-mono text-xs uppercase text-muted">Scroll to fly into one merge ↓</p>
       </section>
       <DiveChapter />
+      <ResultChapter />
     </div>
   );
 }
