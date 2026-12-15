@@ -10,9 +10,9 @@ import Magnetic from "./Magnetic";
 gsap.registerPlugin(SplitText, useGSAP);
 
 const NAV = [
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Projects" },
   { href: "#gitrisk", label: "GitRisk" },
-  { href: "/cv.pdf", label: "CV" },
+  { href: "#about", label: "About me" },
   { href: "#contact", label: "Get in touch" },
 ];
 

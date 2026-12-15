@@ -10,17 +10,24 @@ export default function About() {
     <section id="about" className="relative grid min-h-svh items-center gap-16 bg-space px-6 py-32 md:px-8 lg:grid-cols-2 lg:gap-20" aria-labelledby="about-title">
       <div>
         <p className="font-mono text-xs uppercase text-muted">03 · About</p>
-        <h2 id="about-title" className="mt-4 font-display text-6xl uppercase leading-[0.9] md:text-8xl">
-          Hi, I&rsquo;m <span className="name-outline">Brooke</span>
+        <h2 id="about-title" className="mt-4 flex flex-col gap-3 font-display text-6xl uppercase leading-none md:gap-4 md:text-8xl" aria-label="Hi, I'm Brooke">
+          <span aria-hidden="true">Hi, I&rsquo;m</span>
+          <span className="name-outline" aria-hidden="true">
+            {"Brooke".split("").map((c, i) => (
+              <span key={i} className="char inline-block">
+                {c}
+              </span>
+            ))}
+          </span>
         </h2>
         <div className="mt-10 max-w-xl space-y-5 text-lg font-light leading-relaxed text-ink/85">
           <p>
-            I&rsquo;m a third-year Computer Science (AI &amp; ML) student at VIT Chennai. I like taking a model past the
-            notebook: real data, an honest test split, and something a person can actually run.
+            I&rsquo;m a third-year Computer Science (AI &amp; ML) student at VIT Chennai. I build models that leave the
+            notebook: trained on real data, tested honestly, and shipped as tools people can actually run.
           </p>
           <p>
-            This summer I interned at Profinch, tuning the retrieval layer of an internal RAG platform. Outside class
-            I&rsquo;m part of ACM and The Quantumplators, where I help run events.
+            This summer I interned at Profinch, tuning the retrieval layer of an internal RAG platform. Outside of work,
+            I enjoy sports, photography, drawing and travelling.
           </p>
         </div>
       </div>
