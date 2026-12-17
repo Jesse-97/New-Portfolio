@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     metric: { value: "Clause-level", label: "citations, with a confidence gate before the LLM" },
     stack: ["FastAPI", "React", "MongoDB", "BGE", "FAISS", "MiniLM reranker", "Ollama"],
     image: { src: "/work/lexrag.webp", alt: "LexRAG answering a question about a law firm's duties, marked high confidence" },
-    links: [{ label: "Code", href: "https://github.com/Jesse-97/Orion" }],
+    links: [{ label: "Code", href: "https://github.com/Jesse-97/LexRAG" }],
   },
   {
     slug: "churn",
@@ -72,7 +72,10 @@ export const PROJECTS: Project[] = [
     metric: { value: "Full stack", label: "React front end, Express and Prisma API, bcrypt auth" },
     stack: ["React", "Express", "Prisma", "bcrypt"],
     image: { src: "/work/voting.webp", alt: "Vision's glowing V logo" },
-    links: [{ label: "Code", href: "https://github.com/Jesse-97/Voting-System" }],
+    links: [
+      { label: "Live", href: "https://vision.greeman.in/" },
+      { label: "Code", href: "https://github.com/Jesse-97/Voting-System" },
+    ],
   },
   {
     slug: "portfolio",
