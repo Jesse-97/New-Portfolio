@@ -78,6 +78,18 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "flowers",
+    name: "Garden Of Words",
+    line: "Glowing flowers made of points of light that grow from the stem up and bloom on screen.",
+    metric: { value: "0 libraries", label: "one index.html in raw WebGL, no build step" },
+    stack: ["WebGL", "GLSL", "JavaScript"],
+    image: { src: "/work/flowers.webp", alt: "A night garden of glowing point-cloud sunflowers, lilies, daisies and lavender" },
+    links: [
+      { label: "Live", href: "https://flowers.greeman.in/" },
+      { label: "Code", href: "https://github.com/Jesse-97/Flowers" },
+    ],
+  },
+  {
     slug: "portfolio",
     name: "This portfolio",
     line: "A scroll story through a galaxy where every star is a real merge.",
